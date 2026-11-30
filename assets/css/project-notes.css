@@ -1,0 +1,29 @@
+.project-observations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.4rem 3rem;
+  max-inline-size: 66rem;
+  margin-block-start: 1.6rem;
+}
+.project-observations > div {
+  max-inline-size: 65ch;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: .85rem;
+}
+.project-observations dt {
+  margin-block-end: .4rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+.project-observations dd {
+  color: var(--sub);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.project-related {
+  display: inline-block;
+  margin-block-start: 1.1rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}

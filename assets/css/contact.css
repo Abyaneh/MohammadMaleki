@@ -1,0 +1,152 @@
+/* The desktop launcher sits at the reading edge. Narrow screens use a single envelope. */
+.contact-widget {
+  --contact-end: max(.9rem, env(safe-area-inset-right, 0px));
+  --contact-start: max(.9rem, env(safe-area-inset-left, 0px));
+  --contact-bottom: max(.85rem, env(safe-area-inset-bottom, 0px));
+  position: fixed;
+  z-index: 20;
+  inset-inline-end: var(--contact-end);
+  inset-block-end: var(--contact-bottom);
+}
+.contact-widget:dir(rtl) {
+  --contact-end: max(.9rem, env(safe-area-inset-left, 0px));
+  --contact-start: max(.9rem, env(safe-area-inset-right, 0px));
+}
+.contact-launcher {
+  display: flex;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .48rem;
+  padding: .48rem .85rem;
+  background: var(--button);
+  color: var(--button-text);
+  border: 1px solid var(--line-strong);
+  border-radius: 2rem;
+  box-shadow: 0 3px 14px rgb(9 29 35 / 16%);
+  font: 600 .86rem/1.35 var(--sans);
+}
+.contact-launcher:hover, .contact-launcher[aria-expanded="true"] { background: var(--accent-hi); }
+:root[data-theme="dark"] .contact-launcher:hover,
+:root[data-theme="dark"] .contact-launcher[aria-expanded="true"] { background: var(--accent); }
+.contact-card {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: calc(100% + .55rem);
+  inline-size: min(21rem, calc(100vw - var(--contact-end) - var(--contact-start)));
+  max-block-size: calc(100vh - var(--masthead-height, var(--head)) - var(--contact-bottom) - 4rem);
+  max-block-size: calc(100dvh - var(--masthead-height, var(--head)) - var(--contact-bottom) - 4rem);
+  padding: .72rem .9rem .18rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--round);
+  box-shadow: 0 9px 34px rgb(9 29 35 / 18%);
+}
+.contact-card-head, .contact-card-mail, .contact-card-profiles {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+}
+.contact-card-head { justify-content: space-between; }
+.contact-card-head h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: 550 1.3rem/1.23 var(--paper-font);
+}
+.contact-card button {
+  display: grid;
+  flex: 0 0 44px;
+  inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  place-items: center;
+  border-radius: .35rem;
+  color: var(--sub);
+}
+.contact-card button:hover { background: var(--mint); color: var(--accent); }
+.contact-card-mail {
+  margin: .35rem 0 .55rem;
+  padding: .35rem .24rem;
+  background: var(--pale);
+  border: 1px solid var(--line);
+  border-radius: .35rem;
+}
+.contact-card-mail a {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  padding: .15rem .35rem;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: .22rem;
+  color: var(--ink);
+}
+.contact-card-mail a span { font-size: .85rem; font-weight: 650; line-height: 1.4; }
+.contact-card-mail a bdi {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  font: 500 clamp(.8rem, 2.6vw, .89rem)/1.55 var(--sans);
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.contact-card-profiles {
+  align-items: stretch;
+  flex-wrap: wrap;
+  border-block-start: 1px solid var(--line);
+  gap: .25rem 1.2rem;
+}
+.contact-card-profiles a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  gap: .33rem;
+  color: var(--sub);
+  font: 600 .84rem/1.4 var(--sans);
+}
+.contact-card-profiles a:hover { color: var(--accent); text-decoration: underline; }
+.contact-card-profiles .icon { inline-size: .8em; block-size: .8em; }
+.contact-card-status:not(:empty) {
+  display: block;
+  margin-block: .2rem .55rem;
+  color: var(--accent);
+  font-size: .82rem;
+  overflow-wrap: anywhere;
+}
+:root:is([data-text-size="large"], [data-text-size="extra-large"])
+:is(.contact-card-mail a span, .contact-card-mail a bdi, .contact-card-profiles a, .contact-card-status) {
+  font-size: var(--reading-detail);
+}
+.contact-widget[data-focus-clear], html[data-menu-open] .contact-widget,
+html:has(.thesis-reader[open], [data-language-menu][open], [data-display-toggle][aria-expanded="true"]) .contact-widget {
+  visibility: hidden;
+}
+@media (max-width: 47rem) {
+  .contact-launcher { inline-size: 44px; padding: 0; }
+  .contact-launcher > span { display: none; }
+  .contact-card {
+    position: fixed;
+    inset-inline: var(--contact-start) var(--contact-end);
+    inset-block-end: calc(var(--contact-bottom) + 44px + .55rem);
+    inline-size: auto;
+    max-inline-size: 21rem;
+    margin-inline-start: auto;
+  }
+}
+@media print { .contact-widget { display: none !important; } }
+
+.contact-card-mail a, .email-address { display: inline-flex; align-items: center; gap: .55rem; }
+
+@media (max-width: 920px) {
+  .wordmark > span:last-child {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+  }
+}

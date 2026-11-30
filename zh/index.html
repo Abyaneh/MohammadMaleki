@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mohammad Malekiabyaneh | 机械工程 · 机电一体化</title>
+  <meta name="description" content="我研究车辆和机器人如何感知周围环境，以及如何利用这些信息做出更安全的决策。我的工作结合了计算机视觉、机电一体化和控制技术。">
+  <meta name="author" content="Mohammad Maleki Abyaneh">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8faf9" data-light="#f8faf9" data-dark="#101b24">
+  <meta name="apple-mobile-web-app-title" content="Maleki Abyaneh">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="canonical" href="https://abyaneh.github.io/MohammadMaleki/zh/">
+  <link rel="alternate" hreflang="en" href="https://abyaneh.github.io/MohammadMaleki/" data-local-href="../index.html">
+  <link rel="alternate" hreflang="fa" href="https://abyaneh.github.io/MohammadMaleki/fa/" data-local-href="../fa/index.html">
+  <link rel="alternate" hreflang="ar" href="https://abyaneh.github.io/MohammadMaleki/ar/" data-local-href="../ar/index.html">
+  <link rel="alternate" hreflang="fr" href="https://abyaneh.github.io/MohammadMaleki/fr/" data-local-href="../fr/index.html">
+  <link rel="alternate" hreflang="de" href="https://abyaneh.github.io/MohammadMaleki/de/" data-local-href="../de/index.html">
+  <link rel="alternate" hreflang="it" href="https://abyaneh.github.io/MohammadMaleki/it/" data-local-href="../it/index.html">
+  <link rel="alternate" hreflang="es" href="https://abyaneh.github.io/MohammadMaleki/es/" data-local-href="../es/index.html">
+  <link rel="alternate" hreflang="ru" href="https://abyaneh.github.io/MohammadMaleki/ru/" data-local-href="../ru/index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://abyaneh.github.io/MohammadMaleki/zh/" data-local-href="index.html">
+  <link rel="alternate" hreflang="ja" href="https://abyaneh.github.io/MohammadMaleki/ja/" data-local-href="../ja/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://abyaneh.github.io/MohammadMaleki/">
+  <link rel="preload" as="image" href="../assets/diagrams/haul-truck.svg" type="image/svg+xml" fetchpriority="high">
+  <script>/* Runs before the stylesheet. The page and links are complete without JavaScript. */
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  const prefix = "mohammad-maleki-portfolio:";
+  const darkScheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const increasedContrast = window.matchMedia?.("(prefers-contrast: more)");
+  const readingOptions = {
+    textSize: ["default", "large", "extra-large"],
+    motionMode: ["system", "reduce"],
+    contrastMode: ["system", "more"]
+  };
+  const readingKeys = Object.keys(readingOptions);
+
+  function read(key, temporary = false) {
+    try {
+      return (temporary ? window.sessionStorage : window.localStorage).getItem(prefix + key);
+    } catch {
+      return null;
+    }
+  }
+
+  function write(key, value, temporary = false) {
+    try {
+      (temporary ? window.sessionStorage : window.localStorage).setItem(prefix + key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function applyTheme(value) {
+    const mode = ["light", "dark"].includes(value) ? value : "system";
+    const dark = mode === "dark" || (mode === "system" && darkScheme && darkScheme.matches);
+    root.dataset.themeMode = mode;
+    root.dataset.theme = dark ? "dark" : "light";
+
+    const chrome = document.querySelector('meta[name="theme-color"][data-light][data-dark]');
+    if (chrome) chrome.content = chrome.dataset[root.dataset.theme];
+    document.dispatchEvent(new Event("portfolio-theme-change"));
+  }
+
+  function setTheme(value) {
+    applyTheme(value);
+    write("theme", root.dataset.themeMode);
+  }
+
+  function setReadingValue(key, value) {
+    const choices = readingOptions[key];
+    root.dataset[key] = choices.includes(value) ? value : choices[0];
+  }
+
+  function resolveReading() {
+    root.dataset.motion = root.dataset.motionMode === "reduce" || reducedMotion?.matches ? "reduce" : "standard";
+    root.dataset.contrast = root.dataset.contrastMode === "more" || increasedContrast?.matches ? "more" : "standard";
+    document.dispatchEvent(new Event("portfolio-display-change"));
+  }
+
+  function setReading(key, value) {
+    if (!readingKeys.includes(key)) return;
+    setReadingValue(key, value);
+    write(key, root.dataset[key]);
+    resolveReading();
+  }
+
+  function resetDisplay() {
+    setTheme("system");
+    for (const [key, choices] of Object.entries(readingOptions)) {
+      setReadingValue(key, choices[0]);
+      write(key, choices[0]);
+    }
+    resolveReading();
+  }
+
+  function restoreDisplay() {
+    applyTheme(read("theme"));
+    for (const key of readingKeys) setReadingValue(key, read(key));
+    resolveReading();
+  }
+
+  function shortLanguage(tag) {
+    return String(tag || "").toLowerCase().split("-")[0];
+  }
+
+  // Link targets originate in the page, never in user-provided query or storage values.
+  const locales = new Map();
+  document.querySelectorAll('link[rel="alternate"][hreflang][data-local-href]').forEach(link => {
+    if (link.hreflang !== "x-default") {
+      locales.set(shortLanguage(link.hreflang), link.dataset.localHref);
+    }
+  });
+
+  function setLanguage(tag) {
+    const key = shortLanguage(tag);
+    if (locales.has(key)) write("language", key);
+  }
+
+  window.portfolioPreferences = Object.freeze({setTheme, setLanguage, setReading, resetDisplay});
+  restoreDisplay();
+  window.addEventListener("storage", event => {
+    if (event.key === null) return restoreDisplay();
+    if (!event.key.startsWith(prefix)) return;
+    const key = event.key.slice(prefix.length);
+    if (key === "theme") applyTheme(read("theme"));
+    if (readingKeys.includes(key)) {
+      setReadingValue(key, read(key));
+      resolveReading();
+    }
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreDisplay();
+  });
+
+  function onSchemeChange() {
+    if (root.dataset.themeMode === "system") applyTheme("system");
+  }
+  for (const [query, listener] of [[darkScheme, onSchemeChange], [reducedMotion, resolveReading], [increasedContrast, resolveReading]]) {
+    if (query?.addEventListener) query.addEventListener("change", listener);
+    else query?.addListener?.(listener);
+  }
+
+  // An explicitly opened language is authoritative, including links opened in a fresh tab.
+  const here = new URL(window.location.href);
+  const current = shortLanguage(root.lang);
+  const navigationType = window.performance?.getEntriesByType?.("navigation")?.[0]?.type;
+  if (shortLanguage(here.searchParams.get("lang")) === current && locales.has(current)) {
+    setLanguage(current);
+    here.searchParams.delete("lang");
+    try {
+      window.history.replaceState(window.history.state, "", here.href);
+    } catch {
+      // File previews can forbid history changes. The localized page still works.
+    }
+  } else if (current === "en" && navigationType !== "back_forward" && navigationType !== "reload") {
+    // A new visit may follow the saved language. History and Reload keep the edition on screen.
+    const preferred = read("language");
+    if (preferred && preferred !== current && locales.has(preferred)) {
+      const next = new URL(locales.get(preferred), here);
+      if (next.protocol === here.protocol && next.origin === here.origin && next.pathname !== here.pathname) {
+        next.search = here.search;
+        next.searchParams.delete("lang");
+        next.hash = here.hash;
+        window.location.replace(next.href);
+        return;
+      }
+    }
+  }
+
+  // A mark on the existing page can appear while it loads. Nothing blocks paint, input or focus.
+  if (!read("introduced", true) && write("introduced", "yes", true)) {
+    root.setAttribute("data-first-visit", "");
+  }
+  function ready() { root.setAttribute("data-page-ready", ""); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready, {once: true});
+  } else {
+    ready();
+  }
+})();
+</script>
+  <link rel="stylesheet" href="../assets/site.css?v=850e5aa1581a">
+  <link rel="stylesheet" href="../assets/motion.css?v=1c3069fa6ae1">
+  <link rel="stylesheet" href="../assets/profile.css?v=accb627a955d">
+  <link rel="stylesheet" href="../assets/css/contact.css?v=66f71bdd3528">
+  <link rel="stylesheet" href="../assets/css/preferences.css?v=cf05b26e1aa5">
+  <link rel="icon" href="../assets/brand/favicon.ico?v=ma1" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../assets/brand/favicon-16x16.png?v=ma1" type="image/png" sizes="16x16">
+  <link rel="icon" href="../assets/brand/favicon-32x32.png?v=ma1" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/brand/favicon-48x48.png?v=ma1" type="image/png" sizes="48x48">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=ma1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohammad Malekiabyaneh | 机械工程 · 机电一体化">
+  <meta property="og:description" content="我研究车辆和机器人如何感知周围环境，以及如何利用这些信息做出更安全的决策。我的工作结合了计算机视觉、机电一体化和控制技术。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://abyaneh.github.io/MohammadMaleki/zh/">
+  <meta property="og:image" content="https://abyaneh.github.io/MohammadMaleki/assets/brand/social-card.jpg">
+  <meta property="og:image:alt" content="Mohammad Malekiabyaneh · 工程作品集">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mohammad Malekiabyaneh | 机械工程 · 机电一体化">
+  <meta name="twitter:description" content="我研究车辆和机器人如何感知周围环境，以及如何利用这些信息做出更安全的决策。我的工作结合了计算机视觉、机电一体化和控制技术。">
+  <meta name="twitter:image" content="https://abyaneh.github.io/MohammadMaleki/assets/brand/social-card.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","inLanguage":"zh-Hans","url":"https://abyaneh.github.io/MohammadMaleki/zh/","mainEntity":{"@type":"Person","@id":"https://abyaneh.github.io/MohammadMaleki/#person","name":"Mohammad Malekiabyaneh","url":"https://abyaneh.github.io/MohammadMaleki/","sameAs":["https://github.com/Abyaneh","https://www.linkedin.com/in/mohammad-maleki-abyaneh/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"K. N. Toosi University of Technology"},"image":"https://abyaneh.github.io/MohammadMaleki/assets/media/portrait-400.webp","knowsAbout":["Mechatronics","Computer vision","Vehicle dynamics and control","Robotics"]}}</script>
+  <script defer src="../assets/site.js?v=8970fc6d3244"></script>
+  <script defer src="../assets/motion.js?v=3df44ff9cb4b"></script>
+  <script defer src="../assets/js/pwa.js?v=a72df71ebc02"></script>
+  <script defer src="../assets/js/preferences.js?v=49bbfde25daf"></script>
+  <script defer src="../assets/js/contact.js?v=1b91f3cc34e7"></script>
+</head>
+<body id="top">
+  <!-- <div class="intro-mark" data-intro-logo hidden aria-hidden="true"><img src="../assets/brand/emblem-small.webp" alt="" width="76" height="76"></div> -->
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <header class="masthead"><div class="wrap bar">
+          <a class="wordmark" href="#top" aria-label="Mohammad Malekiabyaneh · 主页"><span class="logo-plate" data-brand-reveal><img src="../assets/brand/emblem-small.webp" alt="" width="36" height="36"></span><span>Mohammad Malekiabyaneh</span></a>
+          <nav class="desktop-nav" aria-label="主导航"><a data-nav href="#research">研究</a><a data-nav href="projects/index.html">项目</a><a data-nav href="#about">关于我</a><a data-nav href="#background">学术背景</a><a data-nav href="#contact">联系</a><a href="../CV/CV_Mohammad_Maleki_Abyaneh.pdf" class="nav-cv" title="英文 PDF" download>简历 <svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+          <div class="bar-tools" data-menu-tools>
+            <details class="language-menu" data-language-menu><summary title="语言" aria-label="语言 · 简体中文"><svg class="icon icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span lang="en" dir="ltr">ZH</span><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><div class="language-options"><a href="../index.html?lang=en" data-lang="en" lang="en" dir="auto"><span>English</span></a><a href="../fa/index.html?lang=fa" data-lang="fa" lang="fa" dir="auto"><span>فارسی</span></a><a href="../ar/index.html?lang=ar" data-lang="ar" lang="ar" dir="auto"><span>العربية</span></a><a href="../fr/index.html?lang=fr" data-lang="fr" lang="fr" dir="auto"><span>Français</span></a><a href="../de/index.html?lang=de" data-lang="de" lang="de" dir="auto"><span>Deutsch</span></a><a href="../it/index.html?lang=it" data-lang="it" lang="it" dir="auto"><span>Italiano</span></a><a href="../es/index.html?lang=es" data-lang="es" lang="es" dir="auto"><span>Español</span></a><a href="../ru/index.html?lang=ru" data-lang="ru" lang="ru" dir="auto"><span>Русский</span></a><a href="index.html?lang=zh" data-lang="zh" lang="zh-Hans" dir="auto" aria-current="true"><span>简体中文</span><svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4L19 7"/></svg></a><a href="../ja/index.html?lang=ja" data-lang="ja" lang="ja" dir="auto"><span>日本語</span></a></div></details>
+            <div class="display-settings" data-display-settings hidden>
+      <button type="button" class="settings-toggle" data-display-toggle aria-controls="display-panel" aria-expanded="false" aria-label="显示设置" title="显示设置"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7h7m5 0h6M3 17h3m5 0h10"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+      <section class="display-panel" id="display-panel" aria-labelledby="display-title" hidden>
+        <div class="settings-heading"><p id="display-title">显示设置</p>
+          <button type="button" data-display-close aria-label="关闭显示设置"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="settings-fields"><div class="settings-field"><label for="display-textSize">文字大小</label><span class="settings-choice"><select id="display-textSize" data-reading-setting="textSize"><option value="default">默认</option><option value="large">大</option><option value="extra-large">特大</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-theme">外观</label><span class="settings-choice"><select id="display-theme" data-theme-select><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-motionMode">动态效果</label><span class="settings-choice"><select id="display-motionMode" data-reading-setting="motionMode"><option value="system">跟随系统</option><option value="reduce">减少动态效果</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-contrastMode">对比度</label><span class="settings-choice"><select id="display-contrastMode" data-reading-setting="contrastMode"><option value="system">跟随系统</option><option value="more">增强</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div></div>
+        <div class="settings-footer"><button type="button" data-display-reset>恢复默认设置</button>
+          <span class="sr" role="status" data-display-status data-restored="已恢复默认显示设置。"></span></div>
+      </section></div>
+            <button type="button" class="mobile-toggle" data-menu-toggle data-label-open="打开导航菜单" data-label-close="关闭菜单" aria-label="打开导航菜单" aria-controls="mobile-menu" aria-expanded="false" hidden><span class="sr">打开导航菜单</span><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+          </div>
+        </div>
+        <div data-menu-scrim hidden></div>
+        <nav id="mobile-menu" class="mobile-nav" data-mobile-menu aria-label="主导航"><button type="button" class="mobile-close" data-menu-close hidden aria-label="关闭菜单"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a data-nav href="#research">研究</a><a data-nav href="projects/index.html">项目</a><a data-nav href="#about">关于我</a><a data-nav href="#background">学术背景</a><a data-nav href="#contact">联系</a><a class="mobile-cv" href="../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download>下载简历<svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+        </header>
+  <main id="main" tabindex="-1"><section class="hero" aria-labelledby="identity"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow discipline"><span></span>机械工程 · 机电一体化</p>
+        <h1 id="identity"><span>Mohammad</span> <span>Malekiabyaneh</span></h1><p class="hero-lead">我研究车辆和机器人如何感知周围环境，以及如何利用这些信息做出更安全的决策。我的工作结合了计算机视觉、机电一体化和控制技术。</p><div class="cta-row"><a class="button primary" href="#research">了解研究 <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a><a class="button secondary" href="../CV/CV_Mohammad_Maleki_Abyaneh.pdf" title="英文 PDF" download><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> 下载简历</a></div>
+        <div class="hero-social"><a href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>给我发邮件</a><span></span><a href="https://github.com/Abyaneh"><svg class="icon icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>GitHub<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg>LinkedIn<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></div></div>
+        <figure class="instrument"><div class="plate-head"><span><svg class="icon icon-crosshair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>预警区域的几何形状</span><span class="plate-key" dir="ltr" aria-hidden="true">X / Y / Z</span></div>
+        <div class="artboard" role="img" aria-label="矿用卡车前方有两个预警区域。速度相同时，路面附着力越低，两个区域越长。"><span class="register nw"></span><span class="register ne"></span><span class="register sw"></span><span class="register se"></span><img src="../assets/diagrams/haul-truck.svg" width="570" height="302" alt="" fetchpriority="high"><svg class="zone-overlay" aria-hidden="true" viewBox="0 0 570 302"><g class="zone-dry">
+<polygon points="434.1,209.9 506.5,225.4 404.3,273.7 352.0,248.7" fill="#f5cd72" stroke="#f5cd72" stroke-width="1.35" fill-opacity=".20"/>
+<polygon points="375.6,199.8 434.1,209.9 352.0,248.7 315.9,228.0" fill="#ff9688" stroke="#ff9688" stroke-width="1.35" fill-opacity=".28"/>
+<polyline points="352.2,215.8 464.0,252.2" fill="none" stroke="#acbdc4" stroke-width="0.9" stroke-dasharray="4 5"/>
+</g>
+<g class="zone-low">
+<polygon points="455.6,216.9 565.3,238.8 448.7,293.9 373.5,255.7" fill="#f5cd72" stroke="#f5cd72" stroke-width="1.35" fill-opacity=".20"/>
+<polygon points="375.6,199.8 455.6,216.9 373.5,255.7 315.9,228.0" fill="#ff9688" stroke="#ff9688" stroke-width="1.35" fill-opacity=".28"/>
+<polyline points="352.2,215.8 515.6,269.0" fill="none" stroke="#acbdc4" stroke-width="0.9" stroke-dasharray="4 5"/>
+</g>
+</svg></div>
+        <div class="plate-controls"><fieldset class="grip"><legend class="sr">路面附着条件</legend><label><input type="radio" name="grip" value="dry" checked><span>干燥</span></label><label><input type="radio" name="grip" value="low"><span>低附着</span></label></fieldset><div class="zone-key"><span><i></i>警戒区</span><span><i></i>危险区</span></div></div><figcaption><span>概念示意图 · 不按比例</span><a href="projects/carla/index.html"><bdi>CARLA</bdi> · 阅读案例研究 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></figcaption></figure></div>
+        <div class="wrap facts"><div class="affiliation"><span class="fact-icon"><svg class="icon icon-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2.5v5c4 3.1 8 3.1 12 0v-5M22 9v6"/></svg></span><div><strong>K. N. 图西理工大学</strong><span>机械工程学士</span></div></div>
+        <div><strong><bdi>18.03<span class="of"> / 20</span></bdi></strong><span>平均成绩</span></div><div><strong>前 5%</strong><span>年级排名</span></div>
+        <div class="fact-location"><svg class="icon icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>伊朗德黑兰</div></div></section><section id="research" class="wrap section research"><div class="section-head"><h2 id="research-title">精选研究</h2><a class="subtle-link" id="projects" href="projects/index.html">所有项目 <span class="count">13</span><svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="featured-grid research-strip" tabindex="0" role="region" aria-labelledby="research-title"><article class="feature" id="proj-bsc-thesis"><div class="feature-pic"><picture><source type="image/avif" srcset="../assets/media/carla-480.avif 480w, ../assets/media/carla-800.avif 800w, ../assets/media/carla-1280.avif 1280w, ../assets/media/carla-1920.avif 1920w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px"><img class="" src="../assets/media/carla-800.webp" srcset="../assets/media/carla-480.webp 480w, ../assets/media/carla-800.webp 800w, ../assets/media/carla-1280.webp 1280w, ../assets/media/carla-1920.webp 1920w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="800" height="450" loading="lazy" decoding="async" alt="CARLA 中的矿用卡车仿真画面，包含驾驶信息和不同颜色的预警区域。"></picture></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>本科毕业论文</div>
+        <h3><a class="stretch" href="projects/carla/index.html">考虑天气影响的矿用卡车危险区划定</a></h3><p>通过 CARLA 仿真研究车速和估计的路面附着条件如何影响矿用自卸车的停车余量。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">CARLA · ResNet-18</span><span class="text-action">阅读案例研究 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><picture><source type="image/avif" srcset="../assets/media/field-robot-480.avif 480w, ../assets/media/field-robot-800.avif 800w, ../assets/media/field-robot-1280.avif 1280w, ../assets/media/field-robot-1680.avif 1680w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px"><img class="" src="../assets/media/field-robot-800.webp" srcset="../assets/media/field-robot-480.webp 480w, ../assets/media/field-robot-800.webp 800w, ../assets/media/field-robot-1280.webp 1280w, ../assets/media/field-robot-1680.webp 1680w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="800" height="450" loading="lazy" decoding="async" alt="为农业导航与水果检测项目搭建的移动机器人。"></picture></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>机器人与控制</div>
+        <h3><a class="stretch" href="projects/agricultural-robot/index.html">基于视觉导航的农业机器人</a></h3><p>团队搭建的移动机器人沿路径行驶，同时利用车载摄像头区分新鲜香蕉和腐坏香蕉。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">YOLOv8 · OpenCV</span><span class="text-action">阅读案例研究 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/traffic-counter-800.webp" srcset="../assets/media/traffic-counter-480.webp 480w, ../assets/media/traffic-counter-800.webp 800w, ../assets/media/traffic-counter-1277.webp 1277w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="800" height="445" loading="lazy" decoding="async" alt="交通视频画面，标出了检测到的车辆及计数结果。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>计算机视觉</div>
+        <h3><a class="stretch" href="projects/traffic-counter/index.html">交通视频中的车辆检测与计数</a></h3><p>YOLOv10n 从交通视频中检测车辆，SORT 在连续帧间跟踪同一目标，以便统计通过的车辆数。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">YOLOv10n · SORT</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/hazard-prototype-360.webp" srcset="../assets/media/hazard-prototype-360.webp 360w, ../assets/media/hazard-prototype-606.webp 606w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="360" height="286" loading="lazy" decoding="async" alt="原型系统在户外画面中标出一名行人。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>计算机视觉</div>
+        <h3><a class="stretch" href="projects/dump-truck-prototype/index.html">基于视频的危险区识别原型</a></h3><p>这个早期 OpenCV 原型将预警区域叠加在视频上，并标出卡车附近的行人或车辆。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">YOLO · OpenCV</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/hospital-robot-720.webp" srcset="../assets/media/hospital-robot-360.webp 360w, ../assets/media/hospital-robot-720.webp 720w, ../assets/media/hospital-robot-1120.webp 1120w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="720" height="482" loading="lazy" decoding="async" alt="为医院导航项目组装的移动机器人底盘。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>机器人与控制</div>
+        <h3><a class="stretch" href="projects/hospital-robot/index.html">基于视觉标记导航的医院机器人</a></h3><p>机器人使用 ESP32 摄像头识别 ArUco 标记，利用 PID 控制器调节在医院环境中的运动。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">ESP32 · ArUco</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/steering-400.webp" srcset="../assets/media/steering-400.webp 400w, ../assets/media/steering-800.webp 800w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="400" height="228" loading="lazy" decoding="async" alt="方向盘转角估计项目中的图像。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>计算机视觉</div>
+        <h3><a class="stretch" href="projects/steering-angle/index.html">利用图像估计方向盘转角</a></h3><p>卷积神经网络从 ESP32-CAM 拍摄的图像估计方向盘转角，MPU6050 传感器提供用于对照的角度值。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">ESP32-CAM · MPU6050</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/liver-760.webp" srcset="../assets/media/liver-480.webp 480w, ../assets/media/liver-760.webp 760w, ../assets/media/liver-1010.webp 1010w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="760" height="296" loading="lazy" decoding="async" alt="神经网络模型的训练曲线和验证曲线。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>机器学习</div>
+        <h3><a class="stretch" href="projects/liver-classification/index.html">脂肪肝分类</a></h3><p>多层感知机根据年龄、血压和血糖等特征，对表格中的记录进行分类。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">TensorFlow · Keras</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/clothing-800.webp" srcset="../assets/media/clothing-400.webp 400w, ../assets/media/clothing-800.webp 800w, ../assets/media/clothing-1200.webp 1200w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="800" height="808" loading="lazy" decoding="async" alt="用于分类的 Fashion-MNIST 服饰样本。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>机器学习</div>
+        <h3><a class="stretch" href="projects/fashion-mnist/index.html">基于 Fashion-MNIST 的服装分类</a></h3><p>卷积神经网络将 Fashion-MNIST 的灰度图像划分为十个服饰类别。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">TensorFlow · Keras</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/ball-control-720.webp" srcset="../assets/media/ball-control-360.webp 360w, ../assets/media/ball-control-720.webp 720w, ../assets/media/ball-control-1120.webp 1120w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="720" height="497" loading="lazy" decoding="async" alt="小球位置控制项目的实验装置。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>机器人与控制</div>
+        <h3><a class="stretch" href="projects/ball-position/index.html">球杆系统的位置控制</a></h3><p>STM32 微控制器通过 PID 闭环控制调节小球在梁上的位置。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">STM32 · PID</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/pendulum-360.webp" srcset="../assets/media/pendulum-360.webp 360w, ../assets/media/pendulum-691.webp 691w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="360" height="319" loading="lazy" decoding="async" alt="用于控制研究的倒立摆模型。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>机器人与控制</div>
+        <h3><a class="stretch" href="projects/inverted-pendulum/index.html">倒立摆控制</a></h3><p>通过动力学建模、状态空间分析和 MATLAB、Simulink 仿真，研究倒立摆的稳定性和 PID 控制。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">MATLAB · Simulink</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/beam-960.webp" srcset="../assets/media/beam-480.webp 480w, ../assets/media/beam-960.webp 960w, ../assets/media/beam-1440.webp 1440w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="960" height="540" loading="lazy" decoding="async" alt="梁挠度与转角计算程序的示例输出。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>力学与计算</div>
+        <h3><a class="stretch" href="projects/beam-analysis/index.html">梁的挠度与转角计算</a></h3><p>C++ 程序根据材料力学中的关系式，计算梁的挠度和转角。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">C++ · Mechanics of materials</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/truss-400.webp" srcset="../assets/media/truss-400.webp 400w, ../assets/media/truss-715.webp 715w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="400" height="211" loading="lazy" decoding="async" alt="结构分析项目中的桁架示例。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>力学与计算</div>
+        <h3><a class="stretch" href="projects/truss-analysis/index.html">桁架杆件内力分析</a></h3><p>面向对象的 C++ 程序从文件读取结构数据，计算桁架各杆件的内力。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">C++ · OOP</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/tic-tac-toe-320.webp" srcset="../assets/media/tic-tac-toe-320.webp 320w, ../assets/media/tic-tac-toe-447.webp 447w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="320" height="390" loading="lazy" decoding="async" alt="C++ 井字棋项目中的四行四列棋盘。"></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>力学与计算</div>
+        <h3><a class="stretch" href="projects/tic-tac-toe/index.html">4 × 4 井字棋</a></h3><p>用 C++ 编写的双人井字棋采用 4 × 4 棋盘，实现轮流落子和胜负、平局判定。</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">C++</span><span class="text-action">查看项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article></div></section><section id="about" class="wrap section about"><div class="about-portrait"><picture><source type="image/avif" srcset="../assets/media/portrait-200.avif 200w, ../assets/media/portrait-400.avif 400w, ../assets/media/portrait-680.avif 680w, ../assets/media/portrait-900.avif 900w" sizes="(max-width: 600px) 200px, 310px"><img class="" src="../assets/media/portrait-400.webp" srcset="../assets/media/portrait-200.webp 200w, ../assets/media/portrait-400.webp 400w, ../assets/media/portrait-680.webp 680w, ../assets/media/portrait-900.webp 900w" sizes="(max-width: 600px) 200px, 310px" width="400" height="500" loading="lazy" decoding="async" alt="Mohammad Malekiabyaneh 的肖像"></picture></div>
+        <div class="about-copy"><h2>关于我</h2><p>我在德黑兰的 K. N. 图西理工大学学习机械工程，主攻机电一体化。本科毕业论文探讨了矿用卡车的预警区域应如何随车速和路况而调整。</p><p>我关注感知与控制之间的联系。估算到障碍物的距离只是问题的一部分，控制器还需要考虑车辆的运动状态和停车所需的距离。</p><h3>研究兴趣</h3><ul class="focus-list"><li><h4>车辆环境感知</h4><p>从图像中估算距离和相对运动，为驾驶预警提供依据。</p></li><li><h4>机器人与控制</h4><p>利用反馈和传感器测量值引导机器人或稳定机械装置。</p></li><li><h4>工程仿真</h4><p>重现车辆和道路条件，分析预警系统的响应。</p></li></ul></div></section><section id="background" class="bg-academic" aria-labelledby="academic-title" tabindex="-1"><div class="wrap section">
+        <div class="section-head"><h2 id="academic-title">学术背景</h2><a class="subtle-link" download href="../CV/CV_Mohammad_Maleki_Abyaneh.pdf">下载简历 <svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></div>
+        <div class="two-col"><section id="Education"><h3>教育背景</h3><ul class="timeline profile-timeline"><li><div class="profile-meta"><span class="time">2020 年至 2025 年 9 月</span><span class="profile-mark" data-institution="kntu"><img class="institution-mark" src="../assets/media/kntu-144.webp" srcset="../assets/media/kntu-72.webp 72w, ../assets/media/kntu-144.webp 144w, ../assets/media/kntu-200.webp 200w" sizes="64px" width="144" height="144" loading="lazy" decoding="async" alt=""></span></div><div class="profile-record"><h4>机械工程学士</h4><p class="place"><a class="institution" href="https://en.kntu.ac.ir/">K. N. Toosi University of Technology，德黑兰 <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></p><p>我主修机电一体化，修完 140 个学分，平均成绩为 18.03 分（满分 20 分）。我的毕业论文研究了天气和车速如何影响矿用卡车之间的预警距离。</p><details class="profile-courses"><summary>部分课程及成绩 <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><ul><li><span>神经网络</span><bdi dir="ltr">19 / 20</bdi></li><li><span>自动控制</span><bdi dir="ltr">17.5 / 20</bdi></li><li><span>测量与控制系统</span><bdi dir="ltr">18.5 / 20</bdi></li><li><span>车辆动力学</span><bdi dir="ltr">18.6 / 20</bdi></li></ul></details></div></li><li><div class="profile-meta"><span class="time">2017—2020 年</span></div><div class="profile-record"><h4>高中毕业文凭，数学与物理方向</h4><p class="place">Navvab Safavi 高中，德黑兰</p><p>毕业平均成绩为 19.66 分（满分 20 分）。</p></div></li></ul></section>
+        <section id="experience"><h3>实践经历</h3><ul class="timeline profile-timeline"><li><div class="profile-meta"><span class="time">2024 年 4 月开始</span><span class="profile-mark" data-institution="nasir"><img class="institution-mark" src="../assets/media/nasir-144.webp" srcset="../assets/media/nasir-72.webp 72w, ../assets/media/nasir-144.webp 144w, ../assets/media/nasir-225.webp 225w" sizes="64px" width="144" height="144" loading="lazy" decoding="async" alt=""></span></div><div class="profile-record"><h4>机器学习实习生</h4><p class="place"><a class="institution" href="https://drivingsimulator.ir/en">Nasir Driving Simulator，德黑兰 <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></p><p>我在 CARLA 中集成了天气分类、制动距离计算和预警显示模块，并将模拟场景的数据记录为 CSV 文件，以分析预警区域如何随车速和路况变化。</p><a class="profile-project" href="projects/carla/index.html">阅读矿用卡车研究</a></div></li><li><div class="profile-meta"><span class="time">2023—2024 年</span><span class="profile-mark" data-institution="kntu"><img class="institution-mark" src="../assets/media/kntu-144.webp" srcset="../assets/media/kntu-72.webp 72w, ../assets/media/kntu-144.webp 144w, ../assets/media/kntu-200.webp 200w" sizes="64px" width="144" height="144" loading="lazy" decoding="async" alt=""></span></div><div class="profile-record"><h4>C++ 程序设计课程助教</h4><p class="place"><a class="institution" href="https://en.kntu.ac.ir/">K. N. Toosi University of Technology 机械工程系 <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></p><p>我主持习题课，参与作业和试题的设计与批改。</p></div></li></ul></section></div>
+        <div class="credentials-more"><details id="honors" open><summary>荣誉与奖励<svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><ul class="honors-list profile-honors"><li><div class="profile-meta"><span class="time">2024 年</span></div><div class="profile-record"><strong>机械工程专业前 5%</strong><p>在 K. N. 图西理工大学机械工程专业同届 128 名学生中，我排名第六。</p></div></li><li><div class="profile-meta"><span class="time">2024 年</span></div><div class="profile-record"><strong>取得硕士项目直接录取资格</strong><p>凭借学业成绩，我通过面向优秀学生的选拔，取得了硕士项目直接录取资格。</p></div></li><li><div class="profile-meta"><span class="time">2020 年</span></div><div class="profile-record"><strong>全国大学入学考试前 1.5%</strong><p>我在伊朗全国大学入学考试中位列所有考生的前 1.5%。</p></div></li></ul></details>
+        <details id="Skills"><summary>技术技能<svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><ul class="skills-grid profile-skills"><li><h4>程序设计</h4><p><bdi>Python</bdi> · <bdi>C++</bdi> · <bdi>MATLAB</bdi></p><p>我用 C++ 编写了面向对象的求解程序，能够从文件读取结构数据，计算桁架各杆件的内力。</p><ul class="skill-examples"><li><a class="profile-project" href="projects/truss-analysis/index.html">桁架杆件内力分析</a></li></ul></li><li><h4>计算机视觉与机器学习</h4><p><bdi>OpenCV</bdi> · <bdi>PyTorch</bdi> · <bdi>TensorFlow</bdi> · <bdi>Keras</bdi> · <bdi>scikit-learn</bdi></p><p>我使用 Python 和 OpenCV，结合 YOLO 检测与 SORT 跟踪，统计驶过指定线的车辆数量。</p><ul class="skill-examples"><li><a class="profile-project" href="projects/traffic-counter/index.html">交通视频中的车辆检测与计数</a></li><li><a class="profile-project" href="projects/steering-angle/index.html">利用图像估计方向盘转角</a></li></ul></li><li><h4>机器人与控制</h4><p><bdi>PID</bdi> · <bdi>ArUco</bdi> · <bdi>APF</bdi></p><p>我在 MATLAB 中建立倒立摆模型，并在 Simulink 中对其 PID 控制器进行了仿真。</p><ul class="skill-examples"><li><a class="profile-project" href="projects/inverted-pendulum/index.html">倒立摆控制</a></li><li><a class="profile-project" href="projects/agricultural-robot/index.html">基于视觉导航的农业机器人</a></li></ul></li><li><h4>仿真与工程工具</h4><p><bdi>CARLA</bdi> · <bdi>MATLAB/Simulink</bdi> · <bdi>Altium Designer</bdi></p><p>我结合 CARLA、ResNet-18 天气分类器和卡尔曼滤波进行车距估计，并调整预警区域。</p><ul class="skill-examples"><li><a class="profile-project" href="projects/carla/index.html">考虑天气影响的矿用卡车危险区划定</a></li></ul></li><li><h4>嵌入式系统</h4><p><bdi>STM32</bdi> · <bdi>ESP32-CAM</bdi> · <bdi>Arduino</bdi> · <bdi>Raspberry Pi</bdi></p><p>我在 STM32 微控制器上实现了反馈控制回路，用于调节横杆上小球的位置。</p><ul class="skill-examples"><li><a class="profile-project" href="projects/ball-position/index.html">球杆系统的位置控制</a></li><li><a class="profile-project" href="projects/hospital-robot/index.html">基于视觉标记导航的医院机器人</a></li></ul></li></ul></details>
+        <details class="profile-interests" id="Personal_Interests"><summary>工程之外<svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><ul><li><svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 12h10M4.5 7.5v9m3-11v13m9-13v13m3-11v9"/></svg><span>健美与健身</span></li><li><svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13.5a7.1 7.1 0 0 1 1.7-7.9c3-2.8 7.7-2.8 10.3 0s2.2 7.3-.8 10.1a7.2 7.2 0 0 1-7.1 1.8L6 21l-2-2.1 3.1-3.5Z"/><path d="m6.6 11.8 6 6"/><circle cx="19.5" cy="18.9" r="1.55"/></svg><span>乒乓球</span></li><li><svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5.5" r="2.3"/><circle cx="5" cy="17.7" r="2.3"/><circle cx="19" cy="17.7" r="2.3"/><path d="M12 8v3.5M5 15.3v-1.7l7-2.1 7 2.1v1.7"/></svg><span>创业与团队领导</span></li></ul></details></div></div></section></main>
+  <footer class="footer" id="contact"><div class="wrap">
+        <div class="contact-main"><div><h2>联系我</h2><p>欢迎交流机器人、车辆感知与控制方向的研究生阶段的科研机会与合作项目。</p></div>
+        <div class="contact-address"><div class="email-line"><a class="email-address" href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> 给我发邮件</a>
+        <button hidden class="copy-btn" data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copied="已复制邮箱地址" data-copy-failed="请选择并复制邮箱地址" aria-label="复制邮箱地址" title="复制邮箱地址"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div><span class="copy-status" data-copy-status role="status"></span>
+        <div class="social-foot"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg>LinkedIn<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a href="../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>下载简历</a></div></div></div>
+        <div class="footbar"><a class="footer-brand" href="index.html"><img src="../assets/brand/emblem-small.webp" alt="" width="31" height="31" loading="lazy"><span>Mohammad Malekiabyaneh</span></a>
+        <button type="button" class="install-portfolio" data-install-portfolio hidden><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> 安装作品集</button>
+        <a class="top-link" href="#top">返回顶部 <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div></div></footer><div class="contact-widget" data-contact-widget hidden>
+      <button class="contact-launcher" type="button" data-contact-toggle aria-controls="contact-card" aria-expanded="false" aria-label="联系 Mohammad" title="联系 Mohammad"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>联系</span></button>
+      <section class="contact-card" id="contact-card" data-contact-panel aria-labelledby="contact-card-title" hidden>
+        <div class="contact-card-head"><h2 id="contact-card-title">联系 Mohammad</h2>
+          <button type="button" data-contact-close aria-label="关闭联系方式" title="关闭联系方式"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="contact-card-mail"><a href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-contact-mail><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>给 Mohammad 发邮件</span></a>
+          <button type="button" hidden data-contact-copy data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copy-status-id="contact-card-status" data-copied="已复制邮箱地址" data-copy-failed="请选择并复制邮箱地址" aria-label="复制邮箱地址" title="复制邮箱地址"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>
+        <span class="contact-card-status" role="status" data-contact-status id="contact-card-status"></span>
+        <div class="contact-card-profiles"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg><bdi lang="en">LinkedIn</bdi><svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></div>
+      </section></div>
+</body>
+</html>

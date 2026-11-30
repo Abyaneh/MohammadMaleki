@@ -1,0 +1,36 @@
+/* The two middle branches share camera inputs and converge at the warning display. */
+.research-flow,.risk-equations,.range-results{margin-block:1.3rem .25rem}
+.research-flow{border:1px solid var(--line);border-radius:var(--round);padding:clamp(.8rem,2.4vw,1.4rem);background:var(--pale)}
+.research-flow figcaption,.risk-equations h3,.range-results caption{font-size:1rem;font-weight:650;color:var(--ink);line-height:1.4;text-align:start}
+.flow-steps{max-width:42rem;margin:1rem auto 0;display:grid;gap:1.35rem}
+.flow-node{margin:0;padding:.68rem .85rem;background:var(--surface);border:1px solid var(--line-strong);border-radius:.42rem;position:relative;overflow-wrap:anywhere}
+.flow-node dt{color:var(--accent);font-weight:650;line-height:1.32}
+.flow-node dd{margin:.2rem 0 0;color:var(--sub);font-size:.93rem;line-height:1.42}
+.flow-input,.flow-merge{position:relative}
+.flow-input .flow-node,.flow-merge .flow-node{max-width:29rem;margin-inline:auto}
+.flow-parallel{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+.flow-steps{--wire:var(--line-strong)}
+.flow-input::after,.flow-merge::before,.flow-parallel::before,.flow-parallel::after{content:"";position:absolute;pointer-events:none}
+.flow-input::after,.flow-merge::before{inset-inline-start:50%;height:.7rem;border-inline-start:1px solid var(--wire)}
+.flow-input::after{top:100%}.flow-merge::before{bottom:100%}
+.flow-parallel::before,.flow-parallel::after{inset-inline:calc(25% - .175rem);height:.7rem;border-inline:1px solid var(--wire)}
+.flow-parallel::before{bottom:100%;border-top:1px solid var(--wire)}.flow-parallel::after{top:100%;border-bottom:1px solid var(--wire)}
+.risk-equations{border-inline-start:3px solid var(--accent);padding:.15rem .9rem .25rem}
+.risk-equations h3{margin:0 0 .65rem}
+.equation-line{color:var(--ink);font:500 clamp(1rem,2.2vw,1.25rem)/1.6 var(--paper-font);font-variant-numeric:tabular-nums}
+.risk-equations p{font-size:.94rem}
+.risk-equations p+.equation-line{margin-top:.7rem}
+.range-results table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;line-height:1.45}
+.range-results caption{padding-block:.2rem .65rem}
+.range-results th,.range-results td{border-bottom:1px solid var(--line);text-align:start;padding:.45rem clamp(.25rem,1vw,.65rem);overflow-wrap:anywhere}
+.range-results thead th{font-size:.87rem;background:var(--pale);color:var(--sub)}
+.range-results tbody th{font-weight:500}
+.range-results tbody td:last-child{font-weight:650;color:var(--accent)}
+@media(max-width:400px){
+  .flow-node{padding:.55rem .46rem}
+  .flow-node dd{font-size:.88rem}
+  .range-results{font-size:.93rem}
+}
+@media print{
+  .research-flow,.risk-equations,.range-results{break-inside:avoid}
+}

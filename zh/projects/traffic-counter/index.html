@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>交通视频中的车辆检测与计数 | Mohammad Malekiabyaneh</title>
+  <meta name="description" content="YOLOv10n 从交通视频中检测车辆，SORT 在连续帧间跟踪同一目标，以便统计通过的车辆数。">
+  <meta name="author" content="Mohammad Maleki Abyaneh">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8faf9" data-light="#f8faf9" data-dark="#101b24">
+  <meta name="apple-mobile-web-app-title" content="Maleki Abyaneh">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="canonical" href="https://abyaneh.github.io/MohammadMaleki/zh/projects/traffic-counter/">
+  <link rel="alternate" hreflang="en" href="https://abyaneh.github.io/MohammadMaleki/projects/traffic-counter/" data-local-href="../../../projects/traffic-counter/index.html">
+  <link rel="alternate" hreflang="fa" href="https://abyaneh.github.io/MohammadMaleki/fa/projects/traffic-counter/" data-local-href="../../../fa/projects/traffic-counter/index.html">
+  <link rel="alternate" hreflang="ar" href="https://abyaneh.github.io/MohammadMaleki/ar/projects/traffic-counter/" data-local-href="../../../ar/projects/traffic-counter/index.html">
+  <link rel="alternate" hreflang="fr" href="https://abyaneh.github.io/MohammadMaleki/fr/projects/traffic-counter/" data-local-href="../../../fr/projects/traffic-counter/index.html">
+  <link rel="alternate" hreflang="de" href="https://abyaneh.github.io/MohammadMaleki/de/projects/traffic-counter/" data-local-href="../../../de/projects/traffic-counter/index.html">
+  <link rel="alternate" hreflang="it" href="https://abyaneh.github.io/MohammadMaleki/it/projects/traffic-counter/" data-local-href="../../../it/projects/traffic-counter/index.html">
+  <link rel="alternate" hreflang="es" href="https://abyaneh.github.io/MohammadMaleki/es/projects/traffic-counter/" data-local-href="../../../es/projects/traffic-counter/index.html">
+  <link rel="alternate" hreflang="ru" href="https://abyaneh.github.io/MohammadMaleki/ru/projects/traffic-counter/" data-local-href="../../../ru/projects/traffic-counter/index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://abyaneh.github.io/MohammadMaleki/zh/projects/traffic-counter/" data-local-href="index.html">
+  <link rel="alternate" hreflang="ja" href="https://abyaneh.github.io/MohammadMaleki/ja/projects/traffic-counter/" data-local-href="../../../ja/projects/traffic-counter/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://abyaneh.github.io/MohammadMaleki/projects/traffic-counter/">
+  
+  <script>/* Runs before the stylesheet. The page and links are complete without JavaScript. */
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  const prefix = "mohammad-maleki-portfolio:";
+  const darkScheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const increasedContrast = window.matchMedia?.("(prefers-contrast: more)");
+  const readingOptions = {
+    textSize: ["default", "large", "extra-large"],
+    motionMode: ["system", "reduce"],
+    contrastMode: ["system", "more"]
+  };
+  const readingKeys = Object.keys(readingOptions);
+
+  function read(key, temporary = false) {
+    try {
+      return (temporary ? window.sessionStorage : window.localStorage).getItem(prefix + key);
+    } catch {
+      return null;
+    }
+  }
+
+  function write(key, value, temporary = false) {
+    try {
+      (temporary ? window.sessionStorage : window.localStorage).setItem(prefix + key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function applyTheme(value) {
+    const mode = ["light", "dark"].includes(value) ? value : "system";
+    const dark = mode === "dark" || (mode === "system" && darkScheme && darkScheme.matches);
+    root.dataset.themeMode = mode;
+    root.dataset.theme = dark ? "dark" : "light";
+
+    const chrome = document.querySelector('meta[name="theme-color"][data-light][data-dark]');
+    if (chrome) chrome.content = chrome.dataset[root.dataset.theme];
+    document.dispatchEvent(new Event("portfolio-theme-change"));
+  }
+
+  function setTheme(value) {
+    applyTheme(value);
+    write("theme", root.dataset.themeMode);
+  }
+
+  function setReadingValue(key, value) {
+    const choices = readingOptions[key];
+    root.dataset[key] = choices.includes(value) ? value : choices[0];
+  }
+
+  function resolveReading() {
+    root.dataset.motion = root.dataset.motionMode === "reduce" || reducedMotion?.matches ? "reduce" : "standard";
+    root.dataset.contrast = root.dataset.contrastMode === "more" || increasedContrast?.matches ? "more" : "standard";
+    document.dispatchEvent(new Event("portfolio-display-change"));
+  }
+
+  function setReading(key, value) {
+    if (!readingKeys.includes(key)) return;
+    setReadingValue(key, value);
+    write(key, root.dataset[key]);
+    resolveReading();
+  }
+
+  function resetDisplay() {
+    setTheme("system");
+    for (const [key, choices] of Object.entries(readingOptions)) {
+      setReadingValue(key, choices[0]);
+      write(key, choices[0]);
+    }
+    resolveReading();
+  }
+
+  function restoreDisplay() {
+    applyTheme(read("theme"));
+    for (const key of readingKeys) setReadingValue(key, read(key));
+    resolveReading();
+  }
+
+  function shortLanguage(tag) {
+    return String(tag || "").toLowerCase().split("-")[0];
+  }
+
+  // Link targets originate in the page, never in user-provided query or storage values.
+  const locales = new Map();
+  document.querySelectorAll('link[rel="alternate"][hreflang][data-local-href]').forEach(link => {
+    if (link.hreflang !== "x-default") {
+      locales.set(shortLanguage(link.hreflang), link.dataset.localHref);
+    }
+  });
+
+  function setLanguage(tag) {
+    const key = shortLanguage(tag);
+    if (locales.has(key)) write("language", key);
+  }
+
+  window.portfolioPreferences = Object.freeze({setTheme, setLanguage, setReading, resetDisplay});
+  restoreDisplay();
+  window.addEventListener("storage", event => {
+    if (event.key === null) return restoreDisplay();
+    if (!event.key.startsWith(prefix)) return;
+    const key = event.key.slice(prefix.length);
+    if (key === "theme") applyTheme(read("theme"));
+    if (readingKeys.includes(key)) {
+      setReadingValue(key, read(key));
+      resolveReading();
+    }
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreDisplay();
+  });
+
+  function onSchemeChange() {
+    if (root.dataset.themeMode === "system") applyTheme("system");
+  }
+  for (const [query, listener] of [[darkScheme, onSchemeChange], [reducedMotion, resolveReading], [increasedContrast, resolveReading]]) {
+    if (query?.addEventListener) query.addEventListener("change", listener);
+    else query?.addListener?.(listener);
+  }
+
+  // An explicitly opened language is authoritative, including links opened in a fresh tab.
+  const here = new URL(window.location.href);
+  const current = shortLanguage(root.lang);
+  const navigationType = window.performance?.getEntriesByType?.("navigation")?.[0]?.type;
+  if (shortLanguage(here.searchParams.get("lang")) === current && locales.has(current)) {
+    setLanguage(current);
+    here.searchParams.delete("lang");
+    try {
+      window.history.replaceState(window.history.state, "", here.href);
+    } catch {
+      // File previews can forbid history changes. The localized page still works.
+    }
+  } else if (current === "en" && navigationType !== "back_forward" && navigationType !== "reload") {
+    // A new visit may follow the saved language. History and Reload keep the edition on screen.
+    const preferred = read("language");
+    if (preferred && preferred !== current && locales.has(preferred)) {
+      const next = new URL(locales.get(preferred), here);
+      if (next.protocol === here.protocol && next.origin === here.origin && next.pathname !== here.pathname) {
+        next.search = here.search;
+        next.searchParams.delete("lang");
+        next.hash = here.hash;
+        window.location.replace(next.href);
+        return;
+      }
+    }
+  }
+
+  // A mark on the existing page can appear while it loads. Nothing blocks paint, input or focus.
+  if (!read("introduced", true) && write("introduced", "yes", true)) {
+    root.setAttribute("data-first-visit", "");
+  }
+  function ready() { root.setAttribute("data-page-ready", ""); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready, {once: true});
+  } else {
+    ready();
+  }
+})();
+</script>
+  <link rel="stylesheet" href="../../../assets/site.css?v=850e5aa1581a">
+  <link rel="stylesheet" href="../../../assets/motion.css?v=1c3069fa6ae1">
+  <link rel="stylesheet" href="../../../assets/css/project-notes.css?v=6ebd2863cbac">
+  <link rel="stylesheet" href="../../../assets/css/contact.css?v=66f71bdd3528">
+  <link rel="stylesheet" href="../../../assets/css/preferences.css?v=cf05b26e1aa5">
+  <link rel="icon" href="../../../assets/brand/favicon.ico?v=ma1" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../../../assets/brand/favicon-16x16.png?v=ma1" type="image/png" sizes="16x16">
+  <link rel="icon" href="../../../assets/brand/favicon-32x32.png?v=ma1" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/brand/favicon-48x48.png?v=ma1" type="image/png" sizes="48x48">
+  <link rel="icon" href="../../../assets/brand/favicon.svg?v=ma1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="交通视频中的车辆检测与计数 | Mohammad Malekiabyaneh">
+  <meta property="og:description" content="YOLOv10n 从交通视频中检测车辆，SORT 在连续帧间跟踪同一目标，以便统计通过的车辆数。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://abyaneh.github.io/MohammadMaleki/zh/projects/traffic-counter/">
+  <meta property="og:image" content="https://abyaneh.github.io/MohammadMaleki/assets/media/traffic-counter-1277.webp">
+  <meta property="og:image:alt" content="交通视频画面，标出了检测到的车辆及计数结果。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="交通视频中的车辆检测与计数 | Mohammad Malekiabyaneh">
+  <meta name="twitter:description" content="YOLOv10n 从交通视频中检测车辆，SORT 在连续帧间跟踪同一目标，以便统计通过的车辆数。">
+  <meta name="twitter:image" content="https://abyaneh.github.io/MohammadMaleki/assets/media/traffic-counter-1277.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"交通视频中的车辆检测与计数","description":"YOLOv10n 从交通视频中检测车辆，SORT 在连续帧间跟踪同一目标，以便统计通过的车辆数。","creator":{"@type":"Person","@id":"https://abyaneh.github.io/MohammadMaleki/#person","name":"Mohammad Malekiabyaneh"},"url":"https://abyaneh.github.io/MohammadMaleki/zh/projects/traffic-counter/","inLanguage":"zh-Hans","image":"https://abyaneh.github.io/MohammadMaleki/assets/media/traffic-counter-1277.webp","keywords":["YOLOv10n","SORT","Python","OpenCV"],"sameAs":"https://github.com/Abyaneh/Car-Counter-Project"}</script>
+  <script defer src="../../../assets/site.js?v=8970fc6d3244"></script>
+  <script defer src="../../../assets/motion.js?v=3df44ff9cb4b"></script>
+  <script defer src="../../../assets/js/pwa.js?v=a72df71ebc02"></script>
+  <script defer src="../../../assets/js/preferences.js?v=49bbfde25daf"></script>
+  <script defer src="../../../assets/js/contact.js?v=1b91f3cc34e7"></script>
+</head>
+<body id="top">
+  <!-- <div class="intro-mark" data-intro-logo hidden aria-hidden="true"><img src="../../../assets/brand/emblem-small.webp" alt="" width="76" height="76"></div> -->
+  <a class="skip-link" href="#main">跳至主要内容</a>
+  <header class="masthead"><div class="wrap bar">
+          <a class="wordmark" href="../../index.html" aria-label="Mohammad Malekiabyaneh · 主页"><span class="logo-plate" data-brand-reveal><img src="../../../assets/brand/emblem-small.webp" alt="" width="36" height="36"></span><span>Mohammad Malekiabyaneh</span></a>
+          <nav class="desktop-nav" aria-label="主导航"><a data-nav href="../../index.html#research">研究</a><a data-nav href="../index.html">项目</a><a data-nav href="../../index.html#about">关于我</a><a data-nav href="../../index.html#background">学术背景</a><a data-nav href="../../index.html#contact">联系</a><a href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" class="nav-cv" title="英文 PDF" download>简历 <svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+          <div class="bar-tools" data-menu-tools>
+            <details class="language-menu" data-language-menu><summary title="语言" aria-label="语言 · 简体中文"><svg class="icon icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span lang="en" dir="ltr">ZH</span><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><div class="language-options"><a href="../../../projects/traffic-counter/index.html?lang=en" data-lang="en" lang="en" dir="auto"><span>English</span></a><a href="../../../fa/projects/traffic-counter/index.html?lang=fa" data-lang="fa" lang="fa" dir="auto"><span>فارسی</span></a><a href="../../../ar/projects/traffic-counter/index.html?lang=ar" data-lang="ar" lang="ar" dir="auto"><span>العربية</span></a><a href="../../../fr/projects/traffic-counter/index.html?lang=fr" data-lang="fr" lang="fr" dir="auto"><span>Français</span></a><a href="../../../de/projects/traffic-counter/index.html?lang=de" data-lang="de" lang="de" dir="auto"><span>Deutsch</span></a><a href="../../../it/projects/traffic-counter/index.html?lang=it" data-lang="it" lang="it" dir="auto"><span>Italiano</span></a><a href="../../../es/projects/traffic-counter/index.html?lang=es" data-lang="es" lang="es" dir="auto"><span>Español</span></a><a href="../../../ru/projects/traffic-counter/index.html?lang=ru" data-lang="ru" lang="ru" dir="auto"><span>Русский</span></a><a href="index.html?lang=zh" data-lang="zh" lang="zh-Hans" dir="auto" aria-current="true"><span>简体中文</span><svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4L19 7"/></svg></a><a href="../../../ja/projects/traffic-counter/index.html?lang=ja" data-lang="ja" lang="ja" dir="auto"><span>日本語</span></a></div></details>
+            <div class="display-settings" data-display-settings hidden>
+      <button type="button" class="settings-toggle" data-display-toggle aria-controls="display-panel" aria-expanded="false" aria-label="显示设置" title="显示设置"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7h7m5 0h6M3 17h3m5 0h10"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+      <section class="display-panel" id="display-panel" aria-labelledby="display-title" hidden>
+        <div class="settings-heading"><p id="display-title">显示设置</p>
+          <button type="button" data-display-close aria-label="关闭显示设置"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="settings-fields"><div class="settings-field"><label for="display-textSize">文字大小</label><span class="settings-choice"><select id="display-textSize" data-reading-setting="textSize"><option value="default">默认</option><option value="large">大</option><option value="extra-large">特大</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-theme">外观</label><span class="settings-choice"><select id="display-theme" data-theme-select><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-motionMode">动态效果</label><span class="settings-choice"><select id="display-motionMode" data-reading-setting="motionMode"><option value="system">跟随系统</option><option value="reduce">减少动态效果</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-contrastMode">对比度</label><span class="settings-choice"><select id="display-contrastMode" data-reading-setting="contrastMode"><option value="system">跟随系统</option><option value="more">增强</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div></div>
+        <div class="settings-footer"><button type="button" data-display-reset>恢复默认设置</button>
+          <span class="sr" role="status" data-display-status data-restored="已恢复默认显示设置。"></span></div>
+      </section></div>
+            <button type="button" class="mobile-toggle" data-menu-toggle data-label-open="打开导航菜单" data-label-close="关闭菜单" aria-label="打开导航菜单" aria-controls="mobile-menu" aria-expanded="false" hidden><span class="sr">打开导航菜单</span><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+          </div>
+        </div>
+        <div data-menu-scrim hidden></div>
+        <nav id="mobile-menu" class="mobile-nav" data-mobile-menu aria-label="主导航"><button type="button" class="mobile-close" data-menu-close hidden aria-label="关闭菜单"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a data-nav href="../../index.html#research">研究</a><a data-nav href="../index.html">项目</a><a data-nav href="../../index.html#about">关于我</a><a data-nav href="../../index.html#background">学术背景</a><a data-nav href="../../index.html#contact">联系</a><a class="mobile-cv" href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download>下载简历<svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+        </header>
+  <main id="main" tabindex="-1"><article class="wrap case-page"><div class="case-heading"><a class="crumb" href="../index.html"><svg class="icon icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg>返回项目列表</a><p class="eyebrow discipline"><svg class="project-cue" data-project-cue="vision" width="48" height="24" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 9V4h7m25 0h6v5m0 7v4h-6m-25 0H5v-4"/><path class="cue-guide" d="M15 8.5h15.5V16H15z"/><path class="cue-trace" pathLength="1" d="M15 8.5h15.5V16H15z"/></svg>计算机视觉</p><h1>交通视频中的车辆检测与计数</h1><p class="case-deck">YOLOv10n 从交通视频中检测车辆，SORT 在连续帧间跟踪同一目标，以便统计通过的车辆数。</p></div><div class="case-layout"><figure class="case-photo"><a class="full-figure" href="../../../assets/media/traffic-counter-1277.webp" aria-label="项目图片和视频 · 交通视频中的车辆检测与计数"><img class="" src="../../../assets/media/traffic-counter-800.webp" srcset="../../../assets/media/traffic-counter-480.webp 480w, ../../../assets/media/traffic-counter-800.webp 800w, ../../../assets/media/traffic-counter-1277.webp 1277w" sizes="(max-width: 760px) 94vw, (max-width:1220px) 65vw, 770px" width="800" height="445" loading="eager" decoding="async" fetchpriority="high" alt="交通视频画面，标出了检测到的车辆及计数结果。"><span><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10V5h5m9 9v5h-5M5 5l5 5m9 9-5-5"/></svg></span></a><figcaption>交通视频画面，标出了检测到的车辆及计数结果。</figcaption></figure><aside class="case-meta"><div class="meta-tools"><h2>工具</h2><div class="tags" dir="ltr"><bdi>YOLOv10n</bdi><bdi>SORT</bdi><bdi>Python</bdi><bdi>OpenCV</bdi></div></div><div class="case-links"><a class="button primary" href="https://github.com/Abyaneh/Car-Counter-Project"><svg class="icon icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg> 查看源代码 <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></div></aside></div><section class="project-note" aria-labelledby="project-details"><h2 id="project-details">项目详情</h2><p>跟踪器为道路掩膜内的检测目标分配轨迹编号。轨迹越过参考线时计数器加一。带标注的视频和按类别汇总的文本文件可用于复核过线记录。</p><dl class="project-observations"><div><dt>用视频核对计数</dt><dd>我添加了交互式播放控件和 Matplotlib 图表，便于逐类核对统计结果与录像中的实际交通情况。</dd></div><div><dt>一段视频的统计结果</dt><dd>输出文件记录了 56 辆小汽车、9 辆卡车、1 辆公交车和 2 名行人，共计 68 个交通参与者。要评价计数准确度，还需对同一段视频进行独立的参考计数。</dd></div></dl><a class="project-related" href="https://github.com/Abyaneh/Car-Counter-Project/blob/main/outputs/vehicle_count.txt">打开示例计数文件</a></section><div class="case-end"><a class="subtle-link" href="../index.html"><svg class="icon icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>所有项目 <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article></main>
+  <footer class="footer" id="contact"><div class="wrap">
+        <div class="contact-main"><div><h2>联系我</h2><p>欢迎交流机器人、车辆感知与控制方向的研究生阶段的科研机会与合作项目。</p></div>
+        <div class="contact-address"><div class="email-line"><a class="email-address" href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> 给我发邮件</a>
+        <button hidden class="copy-btn" data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copied="已复制邮箱地址" data-copy-failed="请选择并复制邮箱地址" aria-label="复制邮箱地址" title="复制邮箱地址"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div><span class="copy-status" data-copy-status role="status"></span>
+        <div class="social-foot"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg>LinkedIn<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>下载简历</a></div></div></div>
+        <div class="footbar"><a class="footer-brand" href="../../index.html"><img src="../../../assets/brand/emblem-small.webp" alt="" width="31" height="31" loading="lazy"><span>Mohammad Malekiabyaneh</span></a>
+        <button type="button" class="install-portfolio" data-install-portfolio hidden><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> 安装作品集</button>
+        <a class="top-link" href="#top">返回顶部 <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div></div></footer><div class="contact-widget" data-contact-widget hidden>
+      <button class="contact-launcher" type="button" data-contact-toggle aria-controls="contact-card" aria-expanded="false" aria-label="联系 Mohammad" title="联系 Mohammad"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>联系</span></button>
+      <section class="contact-card" id="contact-card" data-contact-panel aria-labelledby="contact-card-title" hidden>
+        <div class="contact-card-head"><h2 id="contact-card-title">联系 Mohammad</h2>
+          <button type="button" data-contact-close aria-label="关闭联系方式" title="关闭联系方式"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="contact-card-mail"><a href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-contact-mail><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>给 Mohammad 发邮件</span></a>
+          <button type="button" hidden data-contact-copy data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copy-status-id="contact-card-status" data-copied="已复制邮箱地址" data-copy-failed="请选择并复制邮箱地址" aria-label="复制邮箱地址" title="复制邮箱地址"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>
+        <span class="contact-card-status" role="status" data-contact-status id="contact-card-status"></span>
+        <div class="contact-card-profiles"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg><bdi lang="en">LinkedIn</bdi><svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></div>
+      </section></div>
+</body>
+</html>

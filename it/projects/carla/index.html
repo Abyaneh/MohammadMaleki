@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="it" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Zone di pericolo per autocarri da miniera in funzione del meteo | Mohammad Malekiabyaneh</title>
+  <meta name="description" content="Uno studio in CARLA sul margine di arresto di un dumper da miniera al variare della velocità e dell’aderenza stimata.">
+  <meta name="author" content="Mohammad Maleki Abyaneh">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8faf9" data-light="#f8faf9" data-dark="#101b24">
+  <meta name="apple-mobile-web-app-title" content="Maleki Abyaneh">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="canonical" href="https://abyaneh.github.io/MohammadMaleki/it/projects/carla/">
+  <link rel="alternate" hreflang="en" href="https://abyaneh.github.io/MohammadMaleki/projects/carla/" data-local-href="../../../projects/carla/index.html">
+  <link rel="alternate" hreflang="fa" href="https://abyaneh.github.io/MohammadMaleki/fa/projects/carla/" data-local-href="../../../fa/projects/carla/index.html">
+  <link rel="alternate" hreflang="ar" href="https://abyaneh.github.io/MohammadMaleki/ar/projects/carla/" data-local-href="../../../ar/projects/carla/index.html">
+  <link rel="alternate" hreflang="fr" href="https://abyaneh.github.io/MohammadMaleki/fr/projects/carla/" data-local-href="../../../fr/projects/carla/index.html">
+  <link rel="alternate" hreflang="de" href="https://abyaneh.github.io/MohammadMaleki/de/projects/carla/" data-local-href="../../../de/projects/carla/index.html">
+  <link rel="alternate" hreflang="it" href="https://abyaneh.github.io/MohammadMaleki/it/projects/carla/" data-local-href="index.html">
+  <link rel="alternate" hreflang="es" href="https://abyaneh.github.io/MohammadMaleki/es/projects/carla/" data-local-href="../../../es/projects/carla/index.html">
+  <link rel="alternate" hreflang="ru" href="https://abyaneh.github.io/MohammadMaleki/ru/projects/carla/" data-local-href="../../../ru/projects/carla/index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://abyaneh.github.io/MohammadMaleki/zh/projects/carla/" data-local-href="../../../zh/projects/carla/index.html">
+  <link rel="alternate" hreflang="ja" href="https://abyaneh.github.io/MohammadMaleki/ja/projects/carla/" data-local-href="../../../ja/projects/carla/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://abyaneh.github.io/MohammadMaleki/projects/carla/">
+  
+  <script>/* Runs before the stylesheet. The page and links are complete without JavaScript. */
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  const prefix = "mohammad-maleki-portfolio:";
+  const darkScheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const increasedContrast = window.matchMedia?.("(prefers-contrast: more)");
+  const readingOptions = {
+    textSize: ["default", "large", "extra-large"],
+    motionMode: ["system", "reduce"],
+    contrastMode: ["system", "more"]
+  };
+  const readingKeys = Object.keys(readingOptions);
+
+  function read(key, temporary = false) {
+    try {
+      return (temporary ? window.sessionStorage : window.localStorage).getItem(prefix + key);
+    } catch {
+      return null;
+    }
+  }
+
+  function write(key, value, temporary = false) {
+    try {
+      (temporary ? window.sessionStorage : window.localStorage).setItem(prefix + key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function applyTheme(value) {
+    const mode = ["light", "dark"].includes(value) ? value : "system";
+    const dark = mode === "dark" || (mode === "system" && darkScheme && darkScheme.matches);
+    root.dataset.themeMode = mode;
+    root.dataset.theme = dark ? "dark" : "light";
+
+    const chrome = document.querySelector('meta[name="theme-color"][data-light][data-dark]');
+    if (chrome) chrome.content = chrome.dataset[root.dataset.theme];
+    document.dispatchEvent(new Event("portfolio-theme-change"));
+  }
+
+  function setTheme(value) {
+    applyTheme(value);
+    write("theme", root.dataset.themeMode);
+  }
+
+  function setReadingValue(key, value) {
+    const choices = readingOptions[key];
+    root.dataset[key] = choices.includes(value) ? value : choices[0];
+  }
+
+  function resolveReading() {
+    root.dataset.motion = root.dataset.motionMode === "reduce" || reducedMotion?.matches ? "reduce" : "standard";
+    root.dataset.contrast = root.dataset.contrastMode === "more" || increasedContrast?.matches ? "more" : "standard";
+    document.dispatchEvent(new Event("portfolio-display-change"));
+  }
+
+  function setReading(key, value) {
+    if (!readingKeys.includes(key)) return;
+    setReadingValue(key, value);
+    write(key, root.dataset[key]);
+    resolveReading();
+  }
+
+  function resetDisplay() {
+    setTheme("system");
+    for (const [key, choices] of Object.entries(readingOptions)) {
+      setReadingValue(key, choices[0]);
+      write(key, choices[0]);
+    }
+    resolveReading();
+  }
+
+  function restoreDisplay() {
+    applyTheme(read("theme"));
+    for (const key of readingKeys) setReadingValue(key, read(key));
+    resolveReading();
+  }
+
+  function shortLanguage(tag) {
+    return String(tag || "").toLowerCase().split("-")[0];
+  }
+
+  // Link targets originate in the page, never in user-provided query or storage values.
+  const locales = new Map();
+  document.querySelectorAll('link[rel="alternate"][hreflang][data-local-href]').forEach(link => {
+    if (link.hreflang !== "x-default") {
+      locales.set(shortLanguage(link.hreflang), link.dataset.localHref);
+    }
+  });
+
+  function setLanguage(tag) {
+    const key = shortLanguage(tag);
+    if (locales.has(key)) write("language", key);
+  }
+
+  window.portfolioPreferences = Object.freeze({setTheme, setLanguage, setReading, resetDisplay});
+  restoreDisplay();
+  window.addEventListener("storage", event => {
+    if (event.key === null) return restoreDisplay();
+    if (!event.key.startsWith(prefix)) return;
+    const key = event.key.slice(prefix.length);
+    if (key === "theme") applyTheme(read("theme"));
+    if (readingKeys.includes(key)) {
+      setReadingValue(key, read(key));
+      resolveReading();
+    }
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreDisplay();
+  });
+
+  function onSchemeChange() {
+    if (root.dataset.themeMode === "system") applyTheme("system");
+  }
+  for (const [query, listener] of [[darkScheme, onSchemeChange], [reducedMotion, resolveReading], [increasedContrast, resolveReading]]) {
+    if (query?.addEventListener) query.addEventListener("change", listener);
+    else query?.addListener?.(listener);
+  }
+
+  // An explicitly opened language is authoritative, including links opened in a fresh tab.
+  const here = new URL(window.location.href);
+  const current = shortLanguage(root.lang);
+  const navigationType = window.performance?.getEntriesByType?.("navigation")?.[0]?.type;
+  if (shortLanguage(here.searchParams.get("lang")) === current && locales.has(current)) {
+    setLanguage(current);
+    here.searchParams.delete("lang");
+    try {
+      window.history.replaceState(window.history.state, "", here.href);
+    } catch {
+      // File previews can forbid history changes. The localized page still works.
+    }
+  } else if (current === "en" && navigationType !== "back_forward" && navigationType !== "reload") {
+    // A new visit may follow the saved language. History and Reload keep the edition on screen.
+    const preferred = read("language");
+    if (preferred && preferred !== current && locales.has(preferred)) {
+      const next = new URL(locales.get(preferred), here);
+      if (next.protocol === here.protocol && next.origin === here.origin && next.pathname !== here.pathname) {
+        next.search = here.search;
+        next.searchParams.delete("lang");
+        next.hash = here.hash;
+        window.location.replace(next.href);
+        return;
+      }
+    }
+  }
+
+  // A mark on the existing page can appear while it loads. Nothing blocks paint, input or focus.
+  if (!read("introduced", true) && write("introduced", "yes", true)) {
+    root.setAttribute("data-first-visit", "");
+  }
+  function ready() { root.setAttribute("data-page-ready", ""); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready, {once: true});
+  } else {
+    ready();
+  }
+})();
+</script>
+  <link rel="stylesheet" href="../../../assets/site.css?v=850e5aa1581a">
+  <link rel="stylesheet" href="../../../assets/motion.css?v=1c3069fa6ae1">
+  <link rel="stylesheet" href="../../../assets/css/research.css?v=29a847b00fee">
+  <link rel="stylesheet" href="../../../assets/css/thesis.css?v=12494c5e9de7">
+  <link rel="stylesheet" href="../../../assets/css/contact.css?v=66f71bdd3528">
+  <link rel="stylesheet" href="../../../assets/css/preferences.css?v=cf05b26e1aa5">
+  <link rel="icon" href="../../../assets/brand/favicon.ico?v=ma1" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../../../assets/brand/favicon-16x16.png?v=ma1" type="image/png" sizes="16x16">
+  <link rel="icon" href="../../../assets/brand/favicon-32x32.png?v=ma1" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/brand/favicon-48x48.png?v=ma1" type="image/png" sizes="48x48">
+  <link rel="icon" href="../../../assets/brand/favicon.svg?v=ma1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Zone di pericolo per autocarri da miniera in funzione del meteo | Mohammad Malekiabyaneh">
+  <meta property="og:description" content="Uno studio in CARLA sul margine di arresto di un dumper da miniera al variare della velocità e dell’aderenza stimata.">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://abyaneh.github.io/MohammadMaleki/it/projects/carla/">
+  <meta property="og:image" content="https://abyaneh.github.io/MohammadMaleki/assets/media/carla-1920.webp">
+  <meta property="og:image:alt" content="Simulazione di un autocarro da miniera in CARLA, con dati di guida e zone di allerta colorate.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Zone di pericolo per autocarri da miniera in funzione del meteo | Mohammad Malekiabyaneh">
+  <meta name="twitter:description" content="Uno studio in CARLA sul margine di arresto di un dumper da miniera al variare della velocità e dell’aderenza stimata.">
+  <meta name="twitter:image" content="https://abyaneh.github.io/MohammadMaleki/assets/media/carla-1920.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Zone di pericolo per autocarri da miniera in funzione del meteo","description":"Uno studio in CARLA sul margine di arresto di un dumper da miniera al variare della velocità e dell’aderenza stimata.","creator":{"@type":"Person","@id":"https://abyaneh.github.io/MohammadMaleki/#person","name":"Mohammad Malekiabyaneh"},"url":"https://abyaneh.github.io/MohammadMaleki/it/projects/carla/","inLanguage":"it","image":"https://abyaneh.github.io/MohammadMaleki/assets/media/carla-1920.webp","keywords":["CARLA","ResNet-18","OpenCV","Kalman filtering"],"sameAs":"https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA","citation":{"@type":"Thesis","name":"Simulation of a Deep Learning–Based Hazard-Zone Detection and Warning System for Open-Pit Mining Trucks under Varying Weather and Speed Conditions","inLanguage":"en","author":{"@id":"https://abyaneh.github.io/MohammadMaleki/#person"},"dateCreated":"2025","encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://abyaneh.github.io/MohammadMaleki/assets/research/thesis.pdf"}}}</script>
+  <script defer src="../../../assets/site.js?v=8970fc6d3244"></script>
+  <script defer src="../../../assets/motion.js?v=3df44ff9cb4b"></script>
+  <script defer src="../../../assets/js/pwa.js?v=a72df71ebc02"></script>
+  <script defer src="../../../assets/js/thesis.js?v=640fb7ee81cf"></script>
+  <script defer src="../../../assets/js/preferences.js?v=49bbfde25daf"></script>
+  <script defer src="../../../assets/js/contact.js?v=1b91f3cc34e7"></script>
+</head>
+<body id="top">
+  <!-- <div class="intro-mark" data-intro-logo hidden aria-hidden="true"><img src="../../../assets/brand/emblem-small.webp" alt="" width="76" height="76"></div> -->
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+  <header class="masthead"><div class="wrap bar">
+          <a class="wordmark" href="../../index.html" aria-label="Mohammad Malekiabyaneh · Pagina iniziale"><span class="logo-plate" data-brand-reveal><img src="../../../assets/brand/emblem-small.webp" alt="" width="36" height="36"></span><span>Mohammad Malekiabyaneh</span></a>
+          <nav class="desktop-nav" aria-label="Navigazione principale"><a data-nav href="../../index.html#research">Ricerca</a><a data-nav href="../index.html">Progetti</a><a data-nav href="../../index.html#about">Profilo</a><a data-nav href="../../index.html#background">Formazione</a><a data-nav href="../../index.html#contact">Contatti</a><a href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" class="nav-cv" title="PDF in inglese" download>CV <svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+          <div class="bar-tools" data-menu-tools>
+            <details class="language-menu" data-language-menu><summary title="Lingua" aria-label="Lingua · Italiano"><svg class="icon icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span lang="en" dir="ltr">IT</span><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><div class="language-options"><a href="../../../projects/carla/index.html?lang=en" data-lang="en" lang="en" dir="auto"><span>English</span></a><a href="../../../fa/projects/carla/index.html?lang=fa" data-lang="fa" lang="fa" dir="auto"><span>فارسی</span></a><a href="../../../ar/projects/carla/index.html?lang=ar" data-lang="ar" lang="ar" dir="auto"><span>العربية</span></a><a href="../../../fr/projects/carla/index.html?lang=fr" data-lang="fr" lang="fr" dir="auto"><span>Français</span></a><a href="../../../de/projects/carla/index.html?lang=de" data-lang="de" lang="de" dir="auto"><span>Deutsch</span></a><a href="index.html?lang=it" data-lang="it" lang="it" dir="auto" aria-current="true"><span>Italiano</span><svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4L19 7"/></svg></a><a href="../../../es/projects/carla/index.html?lang=es" data-lang="es" lang="es" dir="auto"><span>Español</span></a><a href="../../../ru/projects/carla/index.html?lang=ru" data-lang="ru" lang="ru" dir="auto"><span>Русский</span></a><a href="../../../zh/projects/carla/index.html?lang=zh" data-lang="zh" lang="zh-Hans" dir="auto"><span>简体中文</span></a><a href="../../../ja/projects/carla/index.html?lang=ja" data-lang="ja" lang="ja" dir="auto"><span>日本語</span></a></div></details>
+            <div class="display-settings" data-display-settings hidden>
+      <button type="button" class="settings-toggle" data-display-toggle aria-controls="display-panel" aria-expanded="false" aria-label="Impostazioni di visualizzazione" title="Impostazioni di visualizzazione"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7h7m5 0h6M3 17h3m5 0h10"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+      <section class="display-panel" id="display-panel" aria-labelledby="display-title" hidden>
+        <div class="settings-heading"><p id="display-title">Impostazioni di visualizzazione</p>
+          <button type="button" data-display-close aria-label="Chiudi le impostazioni di visualizzazione"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="settings-fields"><div class="settings-field"><label for="display-textSize">Dimensione del testo</label><span class="settings-choice"><select id="display-textSize" data-reading-setting="textSize"><option value="default">Predefinita</option><option value="large">Grande</option><option value="extra-large">Molto grande</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-theme">Aspetto</label><span class="settings-choice"><select id="display-theme" data-theme-select><option value="system">Come sul dispositivo</option><option value="light">Chiaro</option><option value="dark">Scuro</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-motionMode">Animazioni</label><span class="settings-choice"><select id="display-motionMode" data-reading-setting="motionMode"><option value="system">Come sul dispositivo</option><option value="reduce">Ridotte</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-contrastMode">Contrasto</label><span class="settings-choice"><select id="display-contrastMode" data-reading-setting="contrastMode"><option value="system">Come sul dispositivo</option><option value="more">Elevato</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div></div>
+        <div class="settings-footer"><button type="button" data-display-reset>Ripristina le impostazioni predefinite</button>
+          <span class="sr" role="status" data-display-status data-restored="Impostazioni di visualizzazione ripristinate."></span></div>
+      </section></div>
+            <button type="button" class="mobile-toggle" data-menu-toggle data-label-open="Apri il menu di navigazione" data-label-close="Chiudi il menu" aria-label="Apri il menu di navigazione" aria-controls="mobile-menu" aria-expanded="false" hidden><span class="sr">Apri il menu di navigazione</span><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+          </div>
+        </div>
+        <div data-menu-scrim hidden></div>
+        <nav id="mobile-menu" class="mobile-nav" data-mobile-menu aria-label="Navigazione principale"><button type="button" class="mobile-close" data-menu-close hidden aria-label="Chiudi il menu"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a data-nav href="../../index.html#research">Ricerca</a><a data-nav href="../index.html">Progetti</a><a data-nav href="../../index.html#about">Profilo</a><a data-nav href="../../index.html#background">Formazione</a><a data-nav href="../../index.html#contact">Contatti</a><a class="mobile-cv" href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download>Scarica il CV<svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+        </header>
+  <main id="main" tabindex="-1"><article class="wrap case-page"><div class="case-heading"><a class="crumb" href="../index.html"><svg class="icon icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg>Torna ai progetti</a><p class="eyebrow discipline"><svg class="project-cue" data-project-cue="haul" width="48" height="24" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 7h15l-3.3 5.8H6.4L2.5 7Zm4 6v3h13.8v-5.6l-3.7-3.1-2 5.2"/><circle cx="7" cy="17" r="2.3"/><circle cx="17.1" cy="17" r="2.3"/><path class="cue-guide" d="M24 13.8 34 10l11 3.8-11 3.8-10-3.8Zm5.3-2 10.4 4"/><path class="cue-trace" pathLength="1" d="M24 13.8 34 10l11 3.8-11 3.8-10-3.8Zm5.3-2 10.4 4"/></svg>Tesi di laurea<i></i>Visione artificiale</p><h1>Zone di pericolo per autocarri da miniera in funzione del meteo</h1><p class="case-deck">Uno studio in CARLA sul margine di arresto di un dumper da miniera al variare della velocità e dell’aderenza stimata.</p></div><div class="case-layout"><figure class="case-photo"><a class="full-figure" href="../../../assets/media/carla-1920.webp" aria-label="Immagini e video del progetto · Zone di pericolo per autocarri da miniera in funzione del meteo"><picture><source type="image/avif" srcset="../../../assets/media/carla-480.avif 480w, ../../../assets/media/carla-800.avif 800w, ../../../assets/media/carla-1280.avif 1280w, ../../../assets/media/carla-1920.avif 1920w" sizes="(max-width: 760px) 94vw, (max-width:1220px) 65vw, 770px"><img class="" src="../../../assets/media/carla-800.webp" srcset="../../../assets/media/carla-480.webp 480w, ../../../assets/media/carla-800.webp 800w, ../../../assets/media/carla-1280.webp 1280w, ../../../assets/media/carla-1920.webp 1920w" sizes="(max-width: 760px) 94vw, (max-width:1220px) 65vw, 770px" width="800" height="450" loading="eager" decoding="async" fetchpriority="high" alt="Simulazione di un autocarro da miniera in CARLA, con dati di guida e zone di allerta colorate."></picture><span><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10V5h5m9 9v5h-5M5 5l5 5m9 9-5-5"/></svg></span></a><figcaption>Un fotogramma dell’esperimento in CARLA. Le zone colorate e i valori sul display sono prodotti dal sistema di allerta.</figcaption></figure><aside class="case-meta"><dl class="metrics"><div><dt>Accuratezza del classificatore meteo sul set di test</dt><dd><bdi>98.31%</bdi></dd></div><div><dt>Immagini meteorologiche simulate</dt><dd><bdi>9 045</bdi></dd></div></dl><div class="meta-tools"><h2>Strumenti</h2><div class="tags" dir="ltr"><bdi>CARLA</bdi><bdi>ResNet-18</bdi><bdi>OpenCV</bdi><bdi>Kalman filtering</bdi></div></div><div class="case-links"><a class="button primary" href="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA"><svg class="icon icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg> Vedi il codice sorgente <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a class="button secondary" href="#thesis-report"><svg class="icon thesis-icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2m0-14c2-2 5-2 9-2v14c-4 0-7 0-9 2zm0 0v14"/></svg>Tesi di laurea triennale</a></div></aside></div><div class="case-reading"><aside><div class="study-desktop"><h2>In questo studio</h2><ol><li><a href="#stage-1">Problema</a></li><li><a href="#stage-2">Metodo</a></li><li><a href="#stage-3">Implementazione</a></li><li><a href="#stage-4">Valutazione</a></li><li><a href="#stage-5">Risultati</a></li><li><a href="#stage-6">Il mio contributo</a></li><li><a href="#stage-7">Limiti</a></li><li><a href="#stage-8">Prossimo esperimento proposto</a></li><li><a href="#thesis-report">Tesi di laurea triennale</a></li></ol></div><details class="study-mobile"><summary>In questo studio<svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><ol><li><a href="#stage-1">Problema</a></li><li><a href="#stage-2">Metodo</a></li><li><a href="#stage-3">Implementazione</a></li><li><a href="#stage-4">Valutazione</a></li><li><a href="#stage-5">Risultati</a></li><li><a href="#stage-6">Il mio contributo</a></li><li><a href="#stage-7">Limiti</a></li><li><a href="#stage-8">Prossimo esperimento proposto</a></li></ol></details></aside><div class="paper"><p class="case-abstract">Ho sviluppato un prototipo di avviso al conducente nella miniera virtuale Mine_01. Sul display si incontrano due stime: quanto rapidamente si riduce la distanza dal veicolo davanti e quanto spazio serve per fermarsi.</p><section id="stage-1"><h2>Problema</h2><p>Su fondo asciutto e su ghiaccio due dumper possono trovarsi alla stessa distanza. Sul ghiaccio, tuttavia, il veicolo che segue impiega molto più spazio per arrestarsi. Come rendere visibile questa differenza al conducente?</p></section><section id="stage-2"><h2>Metodo</h2><p>La segmentazione semantica individua il dumper davanti. La telecamera è a 4,9 m di altezza, inclinata di 6° verso il basso. La proiezione sul piano del suolo collega la riga dell’immagine alla distanza e diventa sensibile vicino all’orizzonte. Profondità calibrata e altezza del riquadro forniscono ulteriori indizi. Nel codice pubblicato il modello IPM offline stima l’inverso della distanza dalla posizione del bordo inferiore e dall’altezza del riquadro. Il filtro di Kalman segue distanza, tasso di variazione e accelerazione con uno smoother RTS a breve ritardo.</p><figure class="research-flow"><figcaption>Dalle telecamere all’avviso al conducente</figcaption><div class="flow-steps"><div class="flow-input"><dl class="flow-node"><dt>Telecamere simulate</dt><dd>Immagini RGB, etichette semantiche e profondità dalla stessa posa</dd></dl></div><div class="flow-parallel"><dl class="flow-node"><dt>Distanza e moto</dt><dd>Geometria del suolo, profondità calibrata e filtraggio temporale stimano distanza e velocità di avvicinamento.</dd></dl><dl class="flow-node"><dt>Meteo e aderenza</dt><dd>La classe attiva determina il coefficiente di attrito assunto. AUTO può usare il modello e SIM usa una classe prestabilita.</dd></dl></div><div class="flow-merge"><dl class="flow-node"><dt>Visualizzazione e registrazione</dt><dd>Velocità e attrito dimensionano le fasce colorate. Il display e il CSV riportano anche margini temporali e distanza di arresto.</dd></dl></div></div></figure></section><section id="stage-3"><h2>Implementazione</h2><p>Il programma di valutazione combina flusso ottico e spostamento simulato per stimare la velocità del proprio veicolo. In AUTO le previsioni del modello possono selezionare una classe meteo, con un’euristica di riserva. La modalità predefinita SIM usa una classe prestabilita. Le funzioni di frenata assumono un attrito da 0,12 su neve o ghiaccio a 0,80 su fondo asciutto con sole e usano la velocità per dimensionare le fasce gialla e rossa.</p><div class="risk-equations"><h3>Due grandezze alla base degli avvisi</h3><div class="equation-line"><span dir="ltr">TTC* = min(TTC, THW)</span></div><p>Per una distanza d in metri il TTC divide d per la velocità di avvicinamento e il THW per quella del proprio veicolo, entrambe in m/s. Il programma protegge i piccoli denominatori, limita il TTC a 12 s e pone un tetto al TTC* visualizzato. Se è disponibile solo il THW, può visualizzarlo da solo.</p><div class="equation-line"><span dir="ltr">s<sub>stop</sub> = s₀ + v² / (2μg)</span></div><p>Il rapporto usa questa espressione con margine di base s₀ in metri. Nel codice pubblicato il primo termine è la distanza percorsa in un secondo di reazione. v è la velocità in m/s, μ il coefficiente di attrito assunto e g l’accelerazione di gravità in m/s².</p></div></section><section id="stage-4"><h2>Valutazione</h2><p>Su Mine_01 in CARLA 0.10.0, le telecamere del programma di valutazione sono configurate a 1.920 × 1.080 pixel e 12 fotogrammi/s. Lo script separato per la raccolta dei dati richiede 8 fotogrammi/s. Ho sintetizzato quattro condizioni meteorologiche in OpenCV con profondità e maschere semantiche. Le 9.045 immagini erano suddivise in 6.330 per l’addestramento, 1.355 per la validazione e 1.360 per il test. Ho confrontato separatamente distanza e moto con i riferimenti del simulatore.</p></section><section id="stage-5"><h2>Risultati</h2><p>ResNet-18 ha classificato correttamente 1.337 delle 1.360 immagini di test (98,31%). L’errore di distanza variava con la portata. L’errore assoluto medio dell’indicatore temporale combinato TTC* è stato di 1,05 s su 106 campioni validi e di 3,98 s sui 28 a media distanza. Per la distanza di arresto modellata è stato di 0,86 m su 1.114 campioni.</p><div class="range-results"><table><caption>Minimo errore assoluto medio di distanza per intervallo · tesi, pp. 41–43</caption><thead><tr><th scope="col">Distanza di riferimento</th><th scope="col">Stimatore</th><th scope="col">Errore assoluto medio</th></tr></thead><tbody><tr><th scope="row"><bdi>≤ 20 m</bdi></th><td>IPM da riga e altezza</td><td><bdi>0,81 m</bdi></td></tr><tr><th scope="row"><bdi>20 m &lt; d ≤ 45 m</bdi></th><td>Profondità calibrata</td><td><bdi>5,09 m</bdi></td></tr><tr><th scope="row"><bdi>&gt; 45 m</bdi></th><td>IPM2D_off</td><td><bdi>1,64 m</bdi></td></tr></tbody></table></div></section><section id="stage-6"><h2>Il mio contributo</h2><p>Ho generato le immagini meteorologiche, addestrato il classificatore, calibrato e fuso le stime di distanza e collegato il display alla registrazione video e CSV. CARLA ha fornito la scena e gli stati di riferimento. L’addestramento è partito dai pesi ResNet-18 preaddestrati su ImageNet.</p></section><section id="stage-7"><h2>Limiti</h2><p>Nel registro finale non c’era alcun evento di riferimento sotto la soglia di pericolo di tre secondi. Da questi dati non si può ricavare il richiamo degli avvisi. Il limite di 12 s nasconde inoltre parte dell’errore. L’attrito è assegnato per classe meteo e la mappatura a lunga distanza dipende dalla calibrazione del percorso. Tutti i risultati provengono dalla simulazione. Il programma aggiorna inoltre la calibrazione con le distanze di riferimento del simulatore. Nel calcolo del TTC può usare la velocità relativa lungo la linea di vista dell’attore simulato associato.</p></section><section id="stage-8"><h2>Prossimo esperimento proposto</h2><p>Prove controllate di avvicinamento e frenata che oltrepassino la soglia permetterebbero di misurare istante di avviso, mancate segnalazioni e falsi allarmi rispetto a riferimenti indipendenti. Altri percorsi e misure di aderenza permetterebbero di verificarne la trasferibilità.</p></section></div></div><section id="thesis-report" class="thesis-report" aria-labelledby="thesis-title">
+      <div class="thesis-display">
+        <div class="thesis-desk">
+          <a class="thesis-cover" data-reader-open href="../../../assets/research/cover-720.webp" aria-label="Anteprima della tesi">
+            <img src="../../../assets/research/cover-320.webp" srcset="../../../assets/research/cover-320.webp 320w, ../../../assets/research/cover-720.webp 720w" sizes="(max-width: 600px) 148px, 225px"
+                 width="720" height="932" alt="Copertina originale della tesi con lo stemma dell’università K. N. Toosi, il titolo dello studio sui camion da miniera e il nome di Mohammad Maleki Abyaneh." loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="thesis-note">
+          <p class="thesis-date"><svg class="icon thesis-icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2m0-14c2-2 5-2 9-2v14c-4 0-7 0-9 2zm0 0v14"/></svg>Estate 2025</p>
+          <h2 id="thesis-title">Tesi di laurea triennale</h2>
+          <p class="thesis-original" lang="en" dir="ltr"><cite>Simulation of a Deep Learning–Based Hazard-Zone Detection and Warning System for Open-Pit Mining Trucks under Varying Weather and Speed Conditions</cite></p>
+          <p class="thesis-summary">La tesi segue il percorso dalle misure della telecamera all’avviso visualizzato sul camion simulato. Illustra l’addestramento del classificatore meteorologico, la stima delle distanze e il confronto con i valori di riferimento di CARLA.</p>
+          <div class="thesis-metadata">
+            <span>59 pagine · Inglese · PDF · 1,94 MB</span>
+            <a class="thesis-source" href="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Report/Report.pdf"><svg class="icon icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg> Fonte su GitHub <svg class="icon thesis-icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></svg></a>
+          </div>
+          <div class="thesis-actions">
+            <a class="button primary" data-reader-open href="../../../assets/research/thesis.pdf"><svg class="icon thesis-icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2m0-14c2-2 5-2 9-2v14c-4 0-7 0-9 2zm0 0v14"/></svg>Anteprima della tesi</a>
+            <a class="button secondary" href="../../../assets/research/thesis.pdf" download="Mohammad-Maleki-Abyaneh-Thesis.pdf"><svg class="icon thesis-icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>Scarica il PDF</a>
+            <a class="thesis-text-link" href="../../../assets/research/thesis.pdf" target="_blank" rel="noopener">Apri il PDF integrale <svg class="icon thesis-icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></svg><span class="sr"> (si apre in una nuova scheda)</span></a>
+          </div>
+        </div>
+      </div>
+      <dialog class="thesis-reader" id="thesis-reader" aria-labelledby="reader-heading">
+        <header class="thesis-reader-head"><div><h3 id="reader-heading">Estratti della tesi</h3>
+          <p>59 pagine · Inglese · PDF · 1,94 MB</p></div>
+          <button type="button" class="thesis-icon-button" data-reader-close aria-label="Chiudi l’anteprima" autofocus><svg class="icon thesis-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </header>
+        <div class="thesis-reader-grid">
+          <div class="thesis-select"><label for="excerpt-select" class="sr">Scegli un estratto</label>
+            <select id="excerpt-select" data-excerpt-select><option value="0">Frontespizio · Pagina 1</option><option value="1">Polvere simulata · Pagina 25 · Fig. 4</option><option value="2">Curve di addestramento · Pagina 29 · Fig. 5</option><option value="3">Classificazione meteorologica · Pagina 29 · Fig. 6</option><option value="4">Misure di una simulazione · Pagina 46 · Fig. 8</option></select></div>
+          <ol class="thesis-rail" aria-label="Scegli un estratto"><li><button type="button" data-excerpt="0" aria-pressed="true" data-page="1" data-reference="Pagina 1" data-name="Frontespizio" data-description="Il frontespizio della Facoltà di ingegneria meccanica riporta l’autore, Mohammad Maleki Abyaneh, e il relatore, il dott. Ali Nahvi." data-count="1 di 5" data-thumb="../../../assets/research/cover-320.webp" data-image="../../../assets/research/cover-720.webp" data-w="720" data-h="932"><span class="thesis-mini" aria-hidden="true"></span><span class="thesis-rail-label"><span>Frontespizio</span><small>Pagina 1</small></span></button></li><li><button type="button" data-excerpt="1" aria-pressed="false" data-page="25" data-reference="Pagina 25 · Fig. 4" data-name="Polvere simulata" data-description="Un’immagine di una pista mineraria in CARLA illustra la classe DustyDry, che indica condizioni asciutte e polverose. La previsione del modello compare in alto a sinistra." data-count="2 di 5" data-thumb="../../../assets/research/weather-thumb.webp" data-image="../../../assets/research/weather.webp" data-w="1337" data-h="752"><span class="thesis-mini" aria-hidden="true"></span><span class="thesis-rail-label"><span>Polvere simulata</span><small>Pagina 25 · Fig. 4</small></span></button></li><li><button type="button" data-excerpt="2" aria-pressed="false" data-page="29" data-reference="Pagina 29 · Fig. 5" data-name="Curve di addestramento" data-description="I grafici mostrano l’andamento della perdita in addestramento e in validazione, insieme all’accuratezza sul set di validazione." data-count="3 di 5" data-thumb="../../../assets/research/training-thumb.webp" data-image="../../../assets/research/training.webp" data-w="1189" data-h="495"><span class="thesis-mini" aria-hidden="true"></span><span class="thesis-rail-label"><span>Curve di addestramento</span><small>Pagina 29 · Fig. 5</small></span></button></li><li><button type="button" data-excerpt="3" aria-pressed="false" data-page="29" data-reference="Pagina 29 · Fig. 6" data-name="Classificazione meteorologica" data-description="La matrice di confusione e il grafico dell’accuratezza per classe indicano con quale frequenza sono state riconosciute correttamente le quattro condizioni meteorologiche simulate." data-count="4 di 5" data-thumb="../../../assets/research/confusion-thumb.webp" data-image="../../../assets/research/confusion.webp" data-w="1420" data-h="593"><span class="thesis-mini" aria-hidden="true"></span><span class="thesis-rail-label"><span>Classificazione meteorologica</span><small>Pagina 29 · Fig. 6</small></span></button></li><li><button type="button" data-excerpt="4" aria-pressed="false" data-page="46" data-reference="Pagina 46 · Fig. 8" data-name="Misure di una simulazione" data-description="Le serie temporali confrontano distanze, velocità e angoli in una prova simulata. Altri pannelli mostrano l’imbardata del camion e lo scostamento nella mappatura prospettica inversa." data-count="5 di 5" data-thumb="../../../assets/research/telemetry-thumb.webp" data-image="../../../assets/research/telemetry.webp" data-w="840" data-h="1632"><span class="thesis-mini" aria-hidden="true"></span><span class="thesis-rail-label"><span>Misure di una simulazione</span><small>Pagina 46 · Fig. 8</small></span></button></li></ol>
+          <figure class="thesis-sheet">
+            <a class="thesis-figure-link" href="../../../assets/research/cover-720.webp" target="_blank" rel="noopener" data-open-image>
+              <span class="thesis-sheet-image" data-excerpt-stage></span>
+              <span class="thesis-enlarge"><svg class="icon thesis-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>Immagine a grandezza originale<span class="sr"> (si apre in una nuova scheda)</span></span>
+            </a>
+            <figcaption aria-live="polite" aria-atomic="true"><p class="thesis-reference" data-excerpt-reference></p>
+              <strong data-excerpt-title></strong><p class="thesis-caption" data-excerpt-caption></p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="thesis-reader-foot">
+          <div class="thesis-pager">
+            <button type="button" class="thesis-icon-button" data-reader-prev aria-label="Estratto precedente"><svg class="icon thesis-icon-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7"/></svg></button>
+            <span data-reader-count></span>
+            <button type="button" class="thesis-icon-button" data-reader-next aria-label="Estratto successivo"><svg class="icon thesis-icon-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7"/></svg></button>
+          </div>
+          <div class="thesis-reader-links">
+            <a class="thesis-text-link" href="../../../assets/research/thesis.pdf" target="_blank" rel="noopener" data-open-page><svg class="icon thesis-icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></svg>Apri questa pagina nel PDF<span class="sr"> (si apre in una nuova scheda)</span></a>
+          </div>
+        </div>
+      </dialog>
+    </section><div class="case-end"><a class="subtle-link" href="../index.html"><svg class="icon icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Tutti i progetti <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article></main>
+  <footer class="footer" id="contact"><div class="wrap">
+        <div class="contact-main"><div><h2>Contattami</h2><p>Mi interessa confrontarmi su opportunità di ricerca post-laurea e collaborazioni nel campo della robotica, della percezione per i veicoli e del controllo.</p></div>
+        <div class="contact-address"><div class="email-line"><a class="email-address" href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> Scrivimi un’e-mail</a>
+        <button hidden class="copy-btn" data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copied="Indirizzo e-mail copiato" data-copy-failed="Seleziona e copia l’indirizzo e-mail" aria-label="Copia l’indirizzo e-mail" title="Copia l’indirizzo e-mail"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div><span class="copy-status" data-copy-status role="status"></span>
+        <div class="social-foot"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg>LinkedIn<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Scarica il CV</a></div></div></div>
+        <div class="footbar"><a class="footer-brand" href="../../index.html"><img src="../../../assets/brand/emblem-small.webp" alt="" width="31" height="31" loading="lazy"><span>Mohammad Malekiabyaneh</span></a>
+        <button type="button" class="install-portfolio" data-install-portfolio hidden><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> Installa il portfolio</button>
+        <a class="top-link" href="#top">Torna all’inizio <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div></div></footer><div class="contact-widget" data-contact-widget hidden>
+      <button class="contact-launcher" type="button" data-contact-toggle aria-controls="contact-card" aria-expanded="false" aria-label="Contatta Mohammad" title="Contatta Mohammad"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>Contatti</span></button>
+      <section class="contact-card" id="contact-card" data-contact-panel aria-labelledby="contact-card-title" hidden>
+        <div class="contact-card-head"><h2 id="contact-card-title">Contatta Mohammad</h2>
+          <button type="button" data-contact-close aria-label="Chiudi il pannello dei contatti" title="Chiudi il pannello dei contatti"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="contact-card-mail"><a href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-contact-mail><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>Scrivi a Mohammad</span></a>
+          <button type="button" hidden data-contact-copy data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copy-status-id="contact-card-status" data-copied="Indirizzo e-mail copiato" data-copy-failed="Seleziona e copia l’indirizzo e-mail" aria-label="Copia l’indirizzo e-mail" title="Copia l’indirizzo e-mail"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>
+        <span class="contact-card-status" role="status" data-contact-status id="contact-card-status"></span>
+        <div class="contact-card-profiles"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg><bdi lang="en">LinkedIn</bdi><svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></div>
+      </section></div>
+</body>
+</html>

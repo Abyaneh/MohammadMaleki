@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>محمد ملکی ابیانه | مهندسی مکانیک · مکاترونیک</title>
+  <meta name="description" content="بررسی می‌کنم خودروها و ربات‌ها چگونه محیط پیرامونشان را درک می‌کنند و چطور می‌توانند با کمک این اطلاعات ایمن‌تر تصمیم بگیرند. در پروژه‌هایم از بینایی ماشین، مکاترونیک و کنترل استفاده می‌کنم.">
+  <meta name="author" content="Mohammad Maleki Abyaneh">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8faf9" data-light="#f8faf9" data-dark="#101b24">
+  <meta name="apple-mobile-web-app-title" content="Maleki Abyaneh">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="canonical" href="https://abyaneh.github.io/MohammadMaleki/fa/">
+  <link rel="alternate" hreflang="en" href="https://abyaneh.github.io/MohammadMaleki/" data-local-href="../index.html">
+  <link rel="alternate" hreflang="fa" href="https://abyaneh.github.io/MohammadMaleki/fa/" data-local-href="index.html">
+  <link rel="alternate" hreflang="ar" href="https://abyaneh.github.io/MohammadMaleki/ar/" data-local-href="../ar/index.html">
+  <link rel="alternate" hreflang="fr" href="https://abyaneh.github.io/MohammadMaleki/fr/" data-local-href="../fr/index.html">
+  <link rel="alternate" hreflang="de" href="https://abyaneh.github.io/MohammadMaleki/de/" data-local-href="../de/index.html">
+  <link rel="alternate" hreflang="it" href="https://abyaneh.github.io/MohammadMaleki/it/" data-local-href="../it/index.html">
+  <link rel="alternate" hreflang="es" href="https://abyaneh.github.io/MohammadMaleki/es/" data-local-href="../es/index.html">
+  <link rel="alternate" hreflang="ru" href="https://abyaneh.github.io/MohammadMaleki/ru/" data-local-href="../ru/index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://abyaneh.github.io/MohammadMaleki/zh/" data-local-href="../zh/index.html">
+  <link rel="alternate" hreflang="ja" href="https://abyaneh.github.io/MohammadMaleki/ja/" data-local-href="../ja/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://abyaneh.github.io/MohammadMaleki/">
+  <link rel="preload" as="image" href="../assets/diagrams/haul-truck.svg" type="image/svg+xml" fetchpriority="high">
+  <script>/* Runs before the stylesheet. The page and links are complete without JavaScript. */
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  const prefix = "mohammad-maleki-portfolio:";
+  const darkScheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const increasedContrast = window.matchMedia?.("(prefers-contrast: more)");
+  const readingOptions = {
+    textSize: ["default", "large", "extra-large"],
+    motionMode: ["system", "reduce"],
+    contrastMode: ["system", "more"]
+  };
+  const readingKeys = Object.keys(readingOptions);
+
+  function read(key, temporary = false) {
+    try {
+      return (temporary ? window.sessionStorage : window.localStorage).getItem(prefix + key);
+    } catch {
+      return null;
+    }
+  }
+
+  function write(key, value, temporary = false) {
+    try {
+      (temporary ? window.sessionStorage : window.localStorage).setItem(prefix + key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function applyTheme(value) {
+    const mode = ["light", "dark"].includes(value) ? value : "system";
+    const dark = mode === "dark" || (mode === "system" && darkScheme && darkScheme.matches);
+    root.dataset.themeMode = mode;
+    root.dataset.theme = dark ? "dark" : "light";
+
+    const chrome = document.querySelector('meta[name="theme-color"][data-light][data-dark]');
+    if (chrome) chrome.content = chrome.dataset[root.dataset.theme];
+    document.dispatchEvent(new Event("portfolio-theme-change"));
+  }
+
+  function setTheme(value) {
+    applyTheme(value);
+    write("theme", root.dataset.themeMode);
+  }
+
+  function setReadingValue(key, value) {
+    const choices = readingOptions[key];
+    root.dataset[key] = choices.includes(value) ? value : choices[0];
+  }
+
+  function resolveReading() {
+    root.dataset.motion = root.dataset.motionMode === "reduce" || reducedMotion?.matches ? "reduce" : "standard";
+    root.dataset.contrast = root.dataset.contrastMode === "more" || increasedContrast?.matches ? "more" : "standard";
+    document.dispatchEvent(new Event("portfolio-display-change"));
+  }
+
+  function setReading(key, value) {
+    if (!readingKeys.includes(key)) return;
+    setReadingValue(key, value);
+    write(key, root.dataset[key]);
+    resolveReading();
+  }
+
+  function resetDisplay() {
+    setTheme("system");
+    for (const [key, choices] of Object.entries(readingOptions)) {
+      setReadingValue(key, choices[0]);
+      write(key, choices[0]);
+    }
+    resolveReading();
+  }
+
+  function restoreDisplay() {
+    applyTheme(read("theme"));
+    for (const key of readingKeys) setReadingValue(key, read(key));
+    resolveReading();
+  }
+
+  function shortLanguage(tag) {
+    return String(tag || "").toLowerCase().split("-")[0];
+  }
+
+  // Link targets originate in the page, never in user-provided query or storage values.
+  const locales = new Map();
+  document.querySelectorAll('link[rel="alternate"][hreflang][data-local-href]').forEach(link => {
+    if (link.hreflang !== "x-default") {
+      locales.set(shortLanguage(link.hreflang), link.dataset.localHref);
+    }
+  });
+
+  function setLanguage(tag) {
+    const key = shortLanguage(tag);
+    if (locales.has(key)) write("language", key);
+  }
+
+  window.portfolioPreferences = Object.freeze({setTheme, setLanguage, setReading, resetDisplay});
+  restoreDisplay();
+  window.addEventListener("storage", event => {
+    if (event.key === null) return restoreDisplay();
+    if (!event.key.startsWith(prefix)) return;
+    const key = event.key.slice(prefix.length);
+    if (key === "theme") applyTheme(read("theme"));
+    if (readingKeys.includes(key)) {
+      setReadingValue(key, read(key));
+      resolveReading();
+    }
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreDisplay();
+  });
+
+  function onSchemeChange() {
+    if (root.dataset.themeMode === "system") applyTheme("system");
+  }
+  for (const [query, listener] of [[darkScheme, onSchemeChange], [reducedMotion, resolveReading], [increasedContrast, resolveReading]]) {
+    if (query?.addEventListener) query.addEventListener("change", listener);
+    else query?.addListener?.(listener);
+  }
+
+  // An explicitly opened language is authoritative, including links opened in a fresh tab.
+  const here = new URL(window.location.href);
+  const current = shortLanguage(root.lang);
+  const navigationType = window.performance?.getEntriesByType?.("navigation")?.[0]?.type;
+  if (shortLanguage(here.searchParams.get("lang")) === current && locales.has(current)) {
+    setLanguage(current);
+    here.searchParams.delete("lang");
+    try {
+      window.history.replaceState(window.history.state, "", here.href);
+    } catch {
+      // File previews can forbid history changes. The localized page still works.
+    }
+  } else if (current === "en" && navigationType !== "back_forward" && navigationType !== "reload") {
+    // A new visit may follow the saved language. History and Reload keep the edition on screen.
+    const preferred = read("language");
+    if (preferred && preferred !== current && locales.has(preferred)) {
+      const next = new URL(locales.get(preferred), here);
+      if (next.protocol === here.protocol && next.origin === here.origin && next.pathname !== here.pathname) {
+        next.search = here.search;
+        next.searchParams.delete("lang");
+        next.hash = here.hash;
+        window.location.replace(next.href);
+        return;
+      }
+    }
+  }
+
+  // A mark on the existing page can appear while it loads. Nothing blocks paint, input or focus.
+  if (!read("introduced", true) && write("introduced", "yes", true)) {
+    root.setAttribute("data-first-visit", "");
+  }
+  function ready() { root.setAttribute("data-page-ready", ""); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready, {once: true});
+  } else {
+    ready();
+  }
+})();
+</script>
+  <link rel="stylesheet" href="../assets/site.css?v=850e5aa1581a">
+  <link rel="stylesheet" href="../assets/motion.css?v=1c3069fa6ae1">
+  <link rel="stylesheet" href="../assets/profile.css?v=accb627a955d">
+  <link rel="stylesheet" href="../assets/css/contact.css?v=66f71bdd3528">
+  <link rel="stylesheet" href="../assets/css/preferences.css?v=cf05b26e1aa5">
+  <link rel="icon" href="../assets/brand/favicon.ico?v=ma1" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../assets/brand/favicon-16x16.png?v=ma1" type="image/png" sizes="16x16">
+  <link rel="icon" href="../assets/brand/favicon-32x32.png?v=ma1" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/brand/favicon-48x48.png?v=ma1" type="image/png" sizes="48x48">
+  <link rel="icon" href="../assets/brand/favicon.svg?v=ma1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="محمد ملکی ابیانه | مهندسی مکانیک · مکاترونیک">
+  <meta property="og:description" content="بررسی می‌کنم خودروها و ربات‌ها چگونه محیط پیرامونشان را درک می‌کنند و چطور می‌توانند با کمک این اطلاعات ایمن‌تر تصمیم بگیرند. در پروژه‌هایم از بینایی ماشین، مکاترونیک و کنترل استفاده می‌کنم.">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:url" content="https://abyaneh.github.io/MohammadMaleki/fa/">
+  <meta property="og:image" content="https://abyaneh.github.io/MohammadMaleki/assets/brand/social-card.jpg">
+  <meta property="og:image:alt" content="محمد ملکی ابیانه · پروژه‌های مهندسی">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="محمد ملکی ابیانه | مهندسی مکانیک · مکاترونیک">
+  <meta name="twitter:description" content="بررسی می‌کنم خودروها و ربات‌ها چگونه محیط پیرامونشان را درک می‌کنند و چطور می‌توانند با کمک این اطلاعات ایمن‌تر تصمیم بگیرند. در پروژه‌هایم از بینایی ماشین، مکاترونیک و کنترل استفاده می‌کنم.">
+  <meta name="twitter:image" content="https://abyaneh.github.io/MohammadMaleki/assets/brand/social-card.jpg">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","inLanguage":"fa","url":"https://abyaneh.github.io/MohammadMaleki/fa/","mainEntity":{"@type":"Person","@id":"https://abyaneh.github.io/MohammadMaleki/#person","name":"Mohammad Malekiabyaneh","url":"https://abyaneh.github.io/MohammadMaleki/","sameAs":["https://github.com/Abyaneh","https://www.linkedin.com/in/mohammad-maleki-abyaneh/"],"alumniOf":{"@type":"CollegeOrUniversity","name":"K. N. Toosi University of Technology"},"image":"https://abyaneh.github.io/MohammadMaleki/assets/media/portrait-400.webp","knowsAbout":["Mechatronics","Computer vision","Vehicle dynamics and control","Robotics"]}}</script>
+  <script defer src="../assets/site.js?v=8970fc6d3244"></script>
+  <script defer src="../assets/motion.js?v=3df44ff9cb4b"></script>
+  <script defer src="../assets/js/pwa.js?v=a72df71ebc02"></script>
+  <script defer src="../assets/js/preferences.js?v=49bbfde25daf"></script>
+  <script defer src="../assets/js/contact.js?v=1b91f3cc34e7"></script>
+</head>
+<body id="top">
+  <!-- <div class="intro-mark" data-intro-logo hidden aria-hidden="true"><img src="../assets/brand/emblem-small.webp" alt="" width="76" height="76"></div> -->
+  <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+  <header class="masthead"><div class="wrap bar">
+          <a class="wordmark" href="#top" aria-label="محمد ملکی ابیانه · صفحهٔ اصلی"><span class="logo-plate" data-brand-reveal><img src="../assets/brand/emblem-small.webp" alt="" width="36" height="36"></span><span>محمد ملکی ابیانه</span></a>
+          <nav class="desktop-nav" aria-label="ناوبری اصلی"><a data-nav href="#research">پژوهش‌ها</a><a data-nav href="projects/index.html">پروژه‌ها</a><a data-nav href="#about">درباره من</a><a data-nav href="#background">سوابق دانشگاهی</a><a data-nav href="#contact">تماس</a><a href="../CV/CV_Mohammad_Maleki_Abyaneh.pdf" class="nav-cv" title="فایل ⁦PDF⁩ به انگلیسی" download>رزومه <svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+          <div class="bar-tools" data-menu-tools>
+            <details class="language-menu" data-language-menu><summary title="زبان" aria-label="زبان · فارسی"><svg class="icon icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span lang="en" dir="ltr">FA</span><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><div class="language-options"><a href="../index.html?lang=en" data-lang="en" lang="en" dir="auto"><span>English</span></a><a href="index.html?lang=fa" data-lang="fa" lang="fa" dir="auto" aria-current="true"><span>فارسی</span><svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4L19 7"/></svg></a><a href="../ar/index.html?lang=ar" data-lang="ar" lang="ar" dir="auto"><span>العربية</span></a><a href="../fr/index.html?lang=fr" data-lang="fr" lang="fr" dir="auto"><span>Français</span></a><a href="../de/index.html?lang=de" data-lang="de" lang="de" dir="auto"><span>Deutsch</span></a><a href="../it/index.html?lang=it" data-lang="it" lang="it" dir="auto"><span>Italiano</span></a><a href="../es/index.html?lang=es" data-lang="es" lang="es" dir="auto"><span>Español</span></a><a href="../ru/index.html?lang=ru" data-lang="ru" lang="ru" dir="auto"><span>Русский</span></a><a href="../zh/index.html?lang=zh" data-lang="zh" lang="zh-Hans" dir="auto"><span>简体中文</span></a><a href="../ja/index.html?lang=ja" data-lang="ja" lang="ja" dir="auto"><span>日本語</span></a></div></details>
+            <div class="display-settings" data-display-settings hidden>
+      <button type="button" class="settings-toggle" data-display-toggle aria-controls="display-panel" aria-expanded="false" aria-label="تنظیمات نمایش" title="تنظیمات نمایش"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7h7m5 0h6M3 17h3m5 0h10"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+      <section class="display-panel" id="display-panel" aria-labelledby="display-title" hidden>
+        <div class="settings-heading"><p id="display-title">تنظیمات نمایش</p>
+          <button type="button" data-display-close aria-label="بستن تنظیمات نمایش"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="settings-fields"><div class="settings-field"><label for="display-textSize">اندازهٔ متن</label><span class="settings-choice"><select id="display-textSize" data-reading-setting="textSize"><option value="default">پیش‌فرض</option><option value="large">بزرگ</option><option value="extra-large">بسیار بزرگ</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-theme">ظاهر</label><span class="settings-choice"><select id="display-theme" data-theme-select><option value="system">تنظیم دستگاه</option><option value="light">روشن</option><option value="dark">تیره</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-motionMode">پویانمایی</label><span class="settings-choice"><select id="display-motionMode" data-reading-setting="motionMode"><option value="system">تنظیم دستگاه</option><option value="reduce">کاهش حرکت</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-contrastMode">کنتراست</label><span class="settings-choice"><select id="display-contrastMode" data-reading-setting="contrastMode"><option value="system">تنظیم دستگاه</option><option value="more">بیشتر</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div></div>
+        <div class="settings-footer"><button type="button" data-display-reset>بازنشانی به پیش‌فرض</button>
+          <span class="sr" role="status" data-display-status data-restored="تنظیمات نمایش بازنشانی شد."></span></div>
+      </section></div>
+            <button type="button" class="mobile-toggle" data-menu-toggle data-label-open="باز کردن منوی ناوبری" data-label-close="بستن منو" aria-label="باز کردن منوی ناوبری" aria-controls="mobile-menu" aria-expanded="false" hidden><span class="sr">باز کردن منوی ناوبری</span><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+          </div>
+        </div>
+        <div data-menu-scrim hidden></div>
+        <nav id="mobile-menu" class="mobile-nav" data-mobile-menu aria-label="ناوبری اصلی"><button type="button" class="mobile-close" data-menu-close hidden aria-label="بستن منو"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a data-nav href="#research">پژوهش‌ها</a><a data-nav href="projects/index.html">پروژه‌ها</a><a data-nav href="#about">درباره من</a><a data-nav href="#background">سوابق دانشگاهی</a><a data-nav href="#contact">تماس</a><a class="mobile-cv" href="../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download>دانلود رزومه<svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+        </header>
+  <main id="main" tabindex="-1"><section class="hero" aria-labelledby="identity"><div class="wrap hero-grid"><div class="hero-copy"><p class="eyebrow discipline"><span></span>مهندسی مکانیک · مکاترونیک</p>
+        <h1 id="identity"><span>محمد</span> <span>ملکی ابیانه</span></h1><p class="hero-lead">بررسی می‌کنم خودروها و ربات‌ها چگونه محیط پیرامونشان را درک می‌کنند و چطور می‌توانند با کمک این اطلاعات ایمن‌تر تصمیم بگیرند. در پروژه‌هایم از بینایی ماشین، مکاترونیک و کنترل استفاده می‌کنم.</p><div class="cta-row"><a class="button primary" href="#research">مشاهده پژوهش‌ها <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a><a class="button secondary" href="../CV/CV_Mohammad_Maleki_Abyaneh.pdf" title="فایل ⁦PDF⁩ به انگلیسی" download><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> دانلود رزومه</a></div>
+        <div class="hero-social"><a href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>ارسال ایمیل</a><span></span><a href="https://github.com/Abyaneh"><svg class="icon icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg>GitHub<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg>LinkedIn<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></div></div>
+        <figure class="instrument"><div class="plate-head"><span><svg class="icon icon-crosshair" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="6"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></svg>هندسهٔ محدوده‌های هشدار</span><span class="plate-key" dir="ltr" aria-hidden="true">X / Y / Z</span></div>
+        <div class="artboard" role="img" aria-label="دو محدودهٔ هشدار جلوی کامیون معدنی قرار دارند. در سرعت ثابت، با کاهش چسبندگی جاده هر دو محدوده طولانی‌تر می‌شوند."><span class="register nw"></span><span class="register ne"></span><span class="register sw"></span><span class="register se"></span><img src="../assets/diagrams/haul-truck.svg" width="570" height="302" alt="" fetchpriority="high"><svg class="zone-overlay" aria-hidden="true" viewBox="0 0 570 302"><g class="zone-dry">
+<polygon points="434.1,209.9 506.5,225.4 404.3,273.7 352.0,248.7" fill="#f5cd72" stroke="#f5cd72" stroke-width="1.35" fill-opacity=".20"/>
+<polygon points="375.6,199.8 434.1,209.9 352.0,248.7 315.9,228.0" fill="#ff9688" stroke="#ff9688" stroke-width="1.35" fill-opacity=".28"/>
+<polyline points="352.2,215.8 464.0,252.2" fill="none" stroke="#acbdc4" stroke-width="0.9" stroke-dasharray="4 5"/>
+</g>
+<g class="zone-low">
+<polygon points="455.6,216.9 565.3,238.8 448.7,293.9 373.5,255.7" fill="#f5cd72" stroke="#f5cd72" stroke-width="1.35" fill-opacity=".20"/>
+<polygon points="375.6,199.8 455.6,216.9 373.5,255.7 315.9,228.0" fill="#ff9688" stroke="#ff9688" stroke-width="1.35" fill-opacity=".28"/>
+<polyline points="352.2,215.8 515.6,269.0" fill="none" stroke="#acbdc4" stroke-width="0.9" stroke-dasharray="4 5"/>
+</g>
+</svg></div>
+        <div class="plate-controls"><fieldset class="grip"><legend class="sr">چسبندگی جاده</legend><label><input type="radio" name="grip" value="dry" checked><span>خشک</span></label><label><input type="radio" name="grip" value="low"><span>کم‌چسبندگی</span></label></fieldset><div class="zone-key"><span><i></i>محدودهٔ احتیاط</span><span><i></i>محدودهٔ بحرانی</span></div></div><figcaption><span>طرح مفهومی · بدون مقیاس</span><a href="projects/carla/index.html"><bdi>CARLA</bdi> · مطالعه جزئیات پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></figcaption></figure></div>
+        <div class="wrap facts"><div class="affiliation"><span class="fact-icon"><svg class="icon icon-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2.5v5c4 3.1 8 3.1 12 0v-5M22 9v6"/></svg></span><div><strong>دانشگاه صنعتی خواجه نصیرالدین طوسی</strong><span>کارشناسی مهندسی مکانیک</span></div></div>
+        <div><strong><bdi>18.03<span class="of"> / 20</span></bdi></strong><span>معدل</span></div><div><strong>۵٪ برتر</strong><span>رتبه در میان هم‌دوره‌ای‌ها</span></div>
+        <div class="fact-location"><svg class="icon icon-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>تهران، ایران</div></div></section><section id="research" class="wrap section research"><div class="section-head"><h2 id="research-title">پژوهش‌های منتخب</h2><a class="subtle-link" id="projects" href="projects/index.html">همه پروژه‌ها <span class="count">13</span><svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div><div class="featured-grid research-strip" tabindex="0" role="region" aria-labelledby="research-title"><article class="feature" id="proj-bsc-thesis"><div class="feature-pic"><picture><source type="image/avif" srcset="../assets/media/carla-480.avif 480w, ../assets/media/carla-800.avif 800w, ../assets/media/carla-1280.avif 1280w, ../assets/media/carla-1920.avif 1920w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px"><img class="" src="../assets/media/carla-800.webp" srcset="../assets/media/carla-480.webp 480w, ../assets/media/carla-800.webp 800w, ../assets/media/carla-1280.webp 1280w, ../assets/media/carla-1920.webp 1920w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="800" height="450" loading="lazy" decoding="async" alt="شبیه‌سازی کامیون معدنی در ⁦CARLA⁩ همراه با نمایشگر رانندگی و محدوده‌های رنگی هشدار."></picture></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>پایان‌نامه کارشناسی</div>
+        <h3><a class="stretch" href="projects/carla/index.html">تعیین محدودهٔ خطر کامیون‌های معدنی با توجه به شرایط جوی</a></h3><p>بررسی اثر سرعت و چسبندگی تخمینی سطح جاده بر حاشیهٔ توقف کامیون معدنی در شبیه‌ساز CARLA.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">CARLA · ResNet-18</span><span class="text-action">مطالعه جزئیات پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><picture><source type="image/avif" srcset="../assets/media/field-robot-480.avif 480w, ../assets/media/field-robot-800.avif 800w, ../assets/media/field-robot-1280.avif 1280w, ../assets/media/field-robot-1680.avif 1680w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px"><img class="" src="../assets/media/field-robot-800.webp" srcset="../assets/media/field-robot-480.webp 480w, ../assets/media/field-robot-800.webp 800w, ../assets/media/field-robot-1280.webp 1280w, ../assets/media/field-robot-1680.webp 1680w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="800" height="450" loading="lazy" decoding="async" alt="ربات سیاری که برای پروژه مسیریابی کشاورزی و تشخیص میوه ساخته شد."></picture></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>رباتیک و کنترل</div>
+        <h3><a class="stretch" href="projects/agricultural-robot/index.html">هدایت ربات کشاورزی با بینایی ماشین</a></h3><p>ربات سیارِ ساختهٔ تیم، مسیر تعیین‌شده را دنبال می‌کند و هم‌زمان با دوربین نصب‌شده روی خود موز سالم و فاسد را تشخیص می‌دهد.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">YOLOv8 · OpenCV</span><span class="text-action">مطالعه جزئیات پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/traffic-counter-800.webp" srcset="../assets/media/traffic-counter-480.webp 480w, ../assets/media/traffic-counter-800.webp 800w, ../assets/media/traffic-counter-1277.webp 1277w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="800" height="445" loading="lazy" decoding="async" alt="نمایی از ویدئوی ترافیک با علامت‌گذاری خودروهای شناسایی‌شده و شمارش آن‌ها."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>بینایی ماشین</div>
+        <h3><a class="stretch" href="projects/traffic-counter/index.html">تشخیص و شمارش وسایل نقلیه</a></h3><p>در ویدئوی ترافیک، YOLOv10n وسایل نقلیه را تشخیص می‌دهد و SORT آن‌ها را در فریم‌های متوالی دنبال می‌کند تا بتوان عبورشان را شمرد.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">YOLOv10n · SORT</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/hazard-prototype-360.webp" srcset="../assets/media/hazard-prototype-360.webp 360w, ../assets/media/hazard-prototype-606.webp 606w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="360" height="286" loading="lazy" decoding="async" alt="در خروجی نمونه اولیه، یک عابر پیاده در فضای باز مشخص شده است."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>بینایی ماشین</div>
+        <h3><a class="stretch" href="projects/dump-truck-prototype/index.html">نمونهٔ اولیهٔ تشخیص محدودهٔ خطر از روی ویدئو</a></h3><p>این نمونهٔ اولیه با OpenCV محدودهٔ هشدار را روی ویدئو نمایش می‌دهد و حضور عابر یا خودرو در نزدیکی کامیون را مشخص می‌کند.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">YOLO · OpenCV</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/hospital-robot-720.webp" srcset="../assets/media/hospital-robot-360.webp 360w, ../assets/media/hospital-robot-720.webp 720w, ../assets/media/hospital-robot-1120.webp 1120w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="720" height="482" loading="lazy" decoding="async" alt="شاسی ربات سیار ساخته‌شده برای پروژه مسیریابی در بیمارستان."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>رباتیک و کنترل</div>
+        <h3><a class="stretch" href="projects/hospital-robot/index.html">هدایت ربات بیمارستانی با نشانگرهای بصری</a></h3><p>ربات بیمارستانی با دوربین ESP32 و نشانگرهای ArUco موقعیت نشانگرها را تشخیص می‌دهد و برای تنظیم حرکت از کنترل PID استفاده می‌کند.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">ESP32 · ArUco</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/steering-400.webp" srcset="../assets/media/steering-400.webp 400w, ../assets/media/steering-800.webp 800w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="400" height="228" loading="lazy" decoding="async" alt="تصویری از پروژه تخمین زاویه فرمان."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>بینایی ماشین</div>
+        <h3><a class="stretch" href="projects/steering-angle/index.html">تخمین زاویهٔ فرمان از روی تصویر</a></h3><p>یک شبکهٔ عصبی کانولوشنی زاویهٔ فرمان را از عکس آن تخمین می‌زند. تصاویر با ESP32-CAM ثبت شده‌اند و مقادیر مرجع زاویه را حسگر MPU6050 فراهم کرده است.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">ESP32-CAM · MPU6050</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/liver-760.webp" srcset="../assets/media/liver-480.webp 480w, ../assets/media/liver-760.webp 760w, ../assets/media/liver-1010.webp 1010w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="760" height="296" loading="lazy" decoding="async" alt="منحنی‌های آموزش و اعتبارسنجی یک مدل شبکه عصبی."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>یادگیری ماشین</div>
+        <h3><a class="stretch" href="projects/liver-classification/index.html">طبقه‌بندی کبد چرب با شبکهٔ عصبی</a></h3><p>یک پرسپترون چندلایه با استفاده از سن، فشار خون و قند خون، رکوردهای یک مجموعه‌دادهٔ جدولی را طبقه‌بندی می‌کند.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">TensorFlow · Keras</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/clothing-800.webp" srcset="../assets/media/clothing-400.webp 400w, ../assets/media/clothing-800.webp 800w, ../assets/media/clothing-1200.webp 1200w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="800" height="808" loading="lazy" decoding="async" alt="نمونه‌هایی از پوشاک مجموعه ⁦Fashion-MNIST⁩ برای طبقه‌بندی."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>یادگیری ماشین</div>
+        <h3><a class="stretch" href="projects/fashion-mnist/index.html">طبقه‌بندی پوشاک با مجموعه‌دادهٔ Fashion-MNIST</a></h3><p>یک شبکهٔ عصبی کانولوشنی تصاویر خاکستری مجموعه‌دادهٔ Fashion-MNIST را در ده دستهٔ پوشاک طبقه‌بندی می‌کند.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">TensorFlow · Keras</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/ball-control-720.webp" srcset="../assets/media/ball-control-360.webp 360w, ../assets/media/ball-control-720.webp 720w, ../assets/media/ball-control-1120.webp 1120w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="720" height="497" loading="lazy" decoding="async" alt="دستگاه آزمایش پروژه کنترل موقعیت توپ."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>رباتیک و کنترل</div>
+        <h3><a class="stretch" href="projects/ball-position/index.html">کنترل موقعیت توپ روی تیر</a></h3><p>میکروکنترلر STM32 با کنترل بازخوردی PID موقعیت توپ را روی یک تیر تنظیم می‌کند.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">STM32 · PID</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/pendulum-360.webp" srcset="../assets/media/pendulum-360.webp 360w, ../assets/media/pendulum-691.webp 691w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="360" height="319" loading="lazy" decoding="async" alt="مدل آونگ معکوس به‌کاررفته در مطالعه کنترل."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>رباتیک و کنترل</div>
+        <h3><a class="stretch" href="projects/inverted-pendulum/index.html">کنترل پاندول معکوس</a></h3><p>مدل دینامیکی، تحلیل فضای حالت و شبیه‌سازی در MATLAB و Simulink برای مطالعهٔ پایداری و کنترل PID پاندول معکوس به کار رفته‌اند.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">MATLAB · Simulink</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/beam-960.webp" srcset="../assets/media/beam-480.webp 480w, ../assets/media/beam-960.webp 960w, ../assets/media/beam-1440.webp 1440w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="960" height="540" loading="lazy" decoding="async" alt="نمونه خروجی برنامه محاسبه تغییرمکان و شیب تیر."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>مکانیک و محاسبات</div>
+        <h3><a class="stretch" href="projects/beam-analysis/index.html">محاسبهٔ خیز و شیب تیر</a></h3><p>یک برنامهٔ C++ با روابط مقاومت مصالح، خیز و شیب تیر را محاسبه می‌کند.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">C++ · Mechanics of materials</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/truss-400.webp" srcset="../assets/media/truss-400.webp 400w, ../assets/media/truss-715.webp 715w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="400" height="211" loading="lazy" decoding="async" alt="نمونه خرپا از پروژه تحلیل سازه."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>مکانیک و محاسبات</div>
+        <h3><a class="stretch" href="projects/truss-analysis/index.html">تحلیل نیروهای اعضای خرپا</a></h3><p>یک برنامهٔ شیءگرا در C++ داده‌های سازه را از فایل می‌خواند و نیروهای داخلی اعضای خرپا را محاسبه می‌کند.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">C++ · OOP</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article><article class="feature"><div class="feature-pic"><img class="" src="../assets/media/tic-tac-toe-320.webp" srcset="../assets/media/tic-tac-toe-320.webp 320w, ../assets/media/tic-tac-toe-447.webp 447w" sizes="(max-width: 710px) 94vw, (max-width: 1250px) 46vw, 560px" width="320" height="390" loading="lazy" decoding="async" alt="صفحه چهار در چهار بازی دوز از پروژه برنامه‌نویسی با ⁦C++⁩."></div><div class="feature-body"><div class="topic eyebrow"><span class="dot"></span>مکانیک و محاسبات</div>
+        <h3><a class="stretch" href="projects/tic-tac-toe/index.html">بازی دوز روی صفحهٔ چهار در چهار</a></h3><p>بازی دونفرهٔ دوز در C++ روی صفحهٔ ۴ × ۴ پیاده‌سازی شده است. برنامه نوبت بازیکنان، برد و تساوی را بررسی می‌کند.</p>
+        <div class="feature-bottom"><span class="tool-line" dir="ltr">C++</span><span class="text-action">مشاهده پروژه <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></span></div></div></article></div></section><section id="about" class="wrap section about"><div class="about-portrait"><picture><source type="image/avif" srcset="../assets/media/portrait-200.avif 200w, ../assets/media/portrait-400.avif 400w, ../assets/media/portrait-680.avif 680w, ../assets/media/portrait-900.avif 900w" sizes="(max-width: 600px) 200px, 310px"><img class="" src="../assets/media/portrait-400.webp" srcset="../assets/media/portrait-200.webp 200w, ../assets/media/portrait-400.webp 400w, ../assets/media/portrait-680.webp 680w, ../assets/media/portrait-900.webp 900w" sizes="(max-width: 600px) 200px, 310px" width="400" height="500" loading="lazy" decoding="async" alt="عکس محمد ملکی ابیانه"></picture></div>
+        <div class="about-copy"><h2>درباره من</h2><p>در دانشگاه صنعتی خواجه نصیرالدین طوسی در تهران، مهندسی مکانیک با گرایش مکاترونیک خواندم. در پایان‌نامه کارشناسی‌ام بررسی کردم که محدوده‌های هشدار یک کامیون معدنی چگونه باید با تغییر سرعت و شرایط جاده تنظیم شوند.</p><p>به ارتباط بین ادراک محیط و کنترل علاقه دارم. تخمین فاصله تا مانع تنها بخشی از مسئله است. کنترل‌کننده باید حرکت خودرو و مسافت لازم برای توقف را هم در نظر بگیرد.</p><h3>علایق پژوهشی</h3><ul class="focus-list"><li><h4>ادراک محیط در خودرو</h4><p>تخمین فاصله و حرکت نسبی از روی تصاویر برای هشدار به راننده.</p></li><li><h4>رباتیک و کنترل</h4><p>استفاده از بازخورد و داده‌های حسگرها برای هدایت ربات یا پایدارسازی یک سازوکار.</p></li><li><h4>شبیه‌سازی مهندسی</h4><p>بازسازی شرایط خودرو و جاده برای بررسی واکنش سامانه هشدار.</p></li></ul></div></section><section id="background" class="bg-academic" aria-labelledby="academic-title" tabindex="-1"><div class="wrap section">
+        <div class="section-head"><h2 id="academic-title">پیشینهٔ دانشگاهی</h2><a class="subtle-link" download href="../CV/CV_Mohammad_Maleki_Abyaneh.pdf">دانلود رزومه <svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></div>
+        <div class="two-col"><section id="Education"><h3>تحصیلات</h3><ul class="timeline profile-timeline"><li><div class="profile-meta"><span class="time">۲۰۲۰ تا سپتامبر ۲۰۲۵</span><span class="profile-mark" data-institution="kntu"><img class="institution-mark" src="../assets/media/kntu-144.webp" srcset="../assets/media/kntu-72.webp 72w, ../assets/media/kntu-144.webp 144w, ../assets/media/kntu-200.webp 200w" sizes="64px" width="144" height="144" loading="lazy" decoding="async" alt=""></span></div><div class="profile-record"><h4>کارشناسی مهندسی مکانیک</h4><p class="place"><a class="institution" href="https://en.kntu.ac.ir/">دانشگاه صنعتی خواجه نصیرالدین طوسی، تهران <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></p><p>در گرایش مکاترونیک، ۱۴۰ واحد را با معدل ۱۸٫۰۳ از ۲۰ گذراندم. در پایان‌نامه‌ام بررسی کردم که سرعت و شرایط جوی چه اثری بر فاصلهٔ هشدار میان کامیون‌های معدنی دارند.</p><details class="profile-courses"><summary>چند درس مرتبط و نمرهٔ آن‌ها <svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><ul><li><span>شبکه‌های عصبی</span><bdi dir="ltr">۱۹ / ۲۰</bdi></li><li><span>کنترل اتوماتیک</span><bdi dir="ltr">۱۷٫۵ / ۲۰</bdi></li><li><span>سیستم‌های اندازه‌گیری و کنترل</span><bdi dir="ltr">۱۸٫۵ / ۲۰</bdi></li><li><span>دینامیک خودرو</span><bdi dir="ltr">۱۸٫۶ / ۲۰</bdi></li></ul></details></div></li><li><div class="profile-meta"><span class="time">۲۰۱۷ تا ۲۰۲۰</span></div><div class="profile-record"><h4>دیپلم ریاضی و فیزیک</h4><p class="place">دبیرستان نواب صفوی، تهران</p><p>معدل کل ۱۹٫۶۶ از ۲۰.</p></div></li></ul></section>
+        <section id="experience"><h3>تجربه کاری و آموزشی</h3><ul class="timeline profile-timeline"><li><div class="profile-meta"><span class="time">شروع در آوریل ۲۰۲۴</span><span class="profile-mark" data-institution="nasir"><img class="institution-mark" src="../assets/media/nasir-144.webp" srcset="../assets/media/nasir-72.webp 72w, ../assets/media/nasir-144.webp 144w, ../assets/media/nasir-225.webp 225w" sizes="64px" width="144" height="144" loading="lazy" decoding="async" alt=""></span></div><div class="profile-record"><h4>کارآموز یادگیری ماشین</h4><p class="place"><a class="institution" href="https://drivingsimulator.ir/en">شبیه‌ساز رانندگی نصیر، تهران <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></p><p>در شبیه‌ساز CARLA، مدل تشخیص وضعیت هوا، محاسبهٔ مسافت ترمز و نمایش هشدار را به هم متصل کردم. با ثبت داده‌های هر سناریو در فایل CSV، تغییر محدودهٔ هشدار را در سرعت‌ها و شرایط مختلف جاده بررسی کردم.</p><a class="profile-project" href="projects/carla/index.html">مطالعهٔ پروژهٔ کامیون معدنی</a></div></li><li><div class="profile-meta"><span class="time">۲۰۲۳ تا ۲۰۲۴</span><span class="profile-mark" data-institution="kntu"><img class="institution-mark" src="../assets/media/kntu-144.webp" srcset="../assets/media/kntu-72.webp 72w, ../assets/media/kntu-144.webp 144w, ../assets/media/kntu-200.webp 200w" sizes="64px" width="144" height="144" loading="lazy" decoding="async" alt=""></span></div><div class="profile-record"><h4>دستیار آموزشی درس برنامه‌نویسی به زبان ⁦C++⁩</h4><p class="place"><a class="institution" href="https://en.kntu.ac.ir/">دانشکدهٔ مهندسی مکانیک، دانشگاه صنعتی خواجه نصیرالدین طوسی <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></p><p>جلسات حل تمرین را برگزار کردم و در طراحی و تصحیح تمرین‌ها و آزمون‌ها مشارکت داشتم.</p></div></li></ul></section></div>
+        <div class="credentials-more"><details id="honors" open><summary>افتخارات و جوایز<svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><ul class="honors-list profile-honors"><li><div class="profile-meta"><span class="time">۲۰۲۴</span></div><div class="profile-record"><strong>پنج درصد برتر مهندسی مکانیک</strong><p>در میان ۱۲۸ دانشجوی مهندسی مکانیک دانشگاه صنعتی خواجه نصیرالدین طوسی، رتبهٔ ششم را کسب کردم.</p></div></li><li><div class="profile-meta"><span class="time">۲۰۲۴</span></div><div class="profile-record"><strong>احراز شرایط پذیرش بدون آزمون کارشناسی ارشد</strong><p>از طریق سهمیهٔ استعدادهای درخشان، واجد شرایط پذیرش مستقیم در مقطع کارشناسی ارشد شدم.</p></div></li><li><div class="profile-meta"><span class="time">۲۰۲۰</span></div><div class="profile-record"><strong>۱٫۵ درصد برتر کنکور سراسری</strong><p>در میان ۱٫۵ درصد برتر داوطلبان آزمون سراسری ورود به دانشگاه‌های ایران قرار گرفتم.</p></div></li></ul></details>
+        <details id="Skills"><summary>مهارت‌های فنی<svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><ul class="skills-grid profile-skills"><li><h4>برنامه‌نویسی</h4><p><bdi>Python</bdi> · <bdi>C++</bdi> · <bdi>MATLAB</bdi></p><p>با برنامه‌نویسی شیءگرا در زبان ⁦C++⁩، حل‌گری نوشتم که داده‌های سازه را از فایل می‌خواند و نیروهای اعضای خرپا را محاسبه می‌کند.</p><ul class="skill-examples"><li><a class="profile-project" href="projects/truss-analysis/index.html">تحلیل نیروهای اعضای خرپا</a></li></ul></li><li><h4>بینایی ماشین و یادگیری ماشین</h4><p><bdi>OpenCV</bdi> · <bdi>PyTorch</bdi> · <bdi>TensorFlow</bdi> · <bdi>Keras</bdi> · <bdi>scikit-learn</bdi></p><p>با Python و OpenCV، خودروها را با YOLO تشخیص دادم و با ردیاب SORT تعداد خودروهایی را که از یک خط می‌گذرند شمردم.</p><ul class="skill-examples"><li><a class="profile-project" href="projects/traffic-counter/index.html">تشخیص و شمارش وسایل نقلیه</a></li><li><a class="profile-project" href="projects/steering-angle/index.html">تخمین زاویهٔ فرمان از روی تصویر</a></li></ul></li><li><h4>رباتیک و کنترل</h4><p><bdi>PID</bdi> · <bdi>ArUco</bdi> · <bdi>APF</bdi></p><p>آونگ معکوس را در MATLAB مدل کردم و عملکرد کنترل‌کنندهٔ PID آن را در Simulink شبیه‌سازی کردم.</p><ul class="skill-examples"><li><a class="profile-project" href="projects/inverted-pendulum/index.html">کنترل پاندول معکوس</a></li><li><a class="profile-project" href="projects/agricultural-robot/index.html">هدایت ربات کشاورزی با بینایی ماشین</a></li></ul></li><li><h4>شبیه‌سازی و ابزارهای مهندسی</h4><p><bdi>CARLA</bdi> · <bdi>MATLAB/Simulink</bdi> · <bdi>Altium Designer</bdi></p><p>در شبیه‌ساز CARLA از شبکهٔ ResNet-18 برای تشخیص وضعیت هوا و از فیلتر کالمن برای برآورد فاصله استفاده کردم تا محدودهٔ هشدار را تنظیم کنم.</p><ul class="skill-examples"><li><a class="profile-project" href="projects/carla/index.html">تعیین محدودهٔ خطر کامیون‌های معدنی با توجه به شرایط جوی</a></li></ul></li><li><h4>سیستم‌های نهفته</h4><p><bdi>STM32</bdi> · <bdi>ESP32-CAM</bdi> · <bdi>Arduino</bdi> · <bdi>Raspberry Pi</bdi></p><p>روی میکروکنترلر STM32 یک حلقهٔ بازخورد پیاده‌سازی کردم تا موقعیت توپ روی میله را تنظیم کند.</p><ul class="skill-examples"><li><a class="profile-project" href="projects/ball-position/index.html">کنترل موقعیت توپ روی تیر</a></li><li><a class="profile-project" href="projects/hospital-robot/index.html">هدایت ربات بیمارستانی با نشانگرهای بصری</a></li></ul></li></ul></details>
+        <details class="profile-interests" id="Personal_Interests"><summary>بیرون از مهندسی<svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><ul><li><svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 12h10M4.5 7.5v9m3-11v13m9-13v13m3-11v9"/></svg><span>بدنسازی و تناسب اندام</span></li><li><svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 13.5a7.1 7.1 0 0 1 1.7-7.9c3-2.8 7.7-2.8 10.3 0s2.2 7.3-.8 10.1a7.2 7.2 0 0 1-7.1 1.8L6 21l-2-2.1 3.1-3.5Z"/><path d="m6.6 11.8 6 6"/><circle cx="19.5" cy="18.9" r="1.55"/></svg><span>تنیس روی میز</span></li><li><svg class="interest-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="5.5" r="2.3"/><circle cx="5" cy="17.7" r="2.3"/><circle cx="19" cy="17.7" r="2.3"/><path d="M12 8v3.5M5 15.3v-1.7l7-2.1 7 2.1v1.7"/></svg><span>کارآفرینی و رهبری تیم</span></li></ul></details></div></div></section></main>
+  <footer class="footer" id="contact"><div class="wrap">
+        <div class="contact-main"><div><h2>تماس با من</h2><p>از گفت‌وگو درباره فرصت‌های پژوهشی تحصیلات تکمیلی و همکاری در زمینه رباتیک، ادراک محیط در خودرو و کنترل استقبال می‌کنم.</p></div>
+        <div class="contact-address"><div class="email-line"><a class="email-address" href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> ارسال ایمیل</a>
+        <button hidden class="copy-btn" data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copied="نشانی ایمیل کپی شد" data-copy-failed="نشانی ایمیل را انتخاب و کپی کنید" aria-label="کپی نشانی ایمیل" title="کپی نشانی ایمیل"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div><span class="copy-status" data-copy-status role="status"></span>
+        <div class="social-foot"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg>LinkedIn<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a href="../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>دانلود رزومه</a></div></div></div>
+        <div class="footbar"><a class="footer-brand" href="index.html"><img src="../assets/brand/emblem-small.webp" alt="" width="31" height="31" loading="lazy"><span>محمد ملکی ابیانه</span></a>
+        <button type="button" class="install-portfolio" data-install-portfolio hidden><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> نصب سایت</button>
+        <a class="top-link" href="#top">بازگشت به بالای صفحه <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div></div></footer><div class="contact-widget" data-contact-widget hidden>
+      <button class="contact-launcher" type="button" data-contact-toggle aria-controls="contact-card" aria-expanded="false" aria-label="تماس با محمد" title="تماس با محمد"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>تماس</span></button>
+      <section class="contact-card" id="contact-card" data-contact-panel aria-labelledby="contact-card-title" hidden>
+        <div class="contact-card-head"><h2 id="contact-card-title">تماس با محمد</h2>
+          <button type="button" data-contact-close aria-label="بستن پنل تماس" title="بستن پنل تماس"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="contact-card-mail"><a href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-contact-mail><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>ارسال ایمیل به محمد</span></a>
+          <button type="button" hidden data-contact-copy data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copy-status-id="contact-card-status" data-copied="نشانی ایمیل کپی شد" data-copy-failed="نشانی ایمیل را انتخاب و کپی کنید" aria-label="کپی نشانی ایمیل" title="کپی نشانی ایمیل"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>
+        <span class="contact-card-status" role="status" data-contact-status id="contact-card-status"></span>
+        <div class="contact-card-profiles"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg><bdi lang="en">LinkedIn</bdi><svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></div>
+      </section></div>
+</body>
+</html>

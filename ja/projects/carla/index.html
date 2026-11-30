@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>天候を考慮した鉱山用ダンプトラックの危険領域推定 | Mohammad Malekiabyaneh</title>
+  <meta name="description" content="鉱山用ダンプトラックの停止余裕が速度と推定路面摩擦によってどう変わるかを、CARLA で検証した研究。">
+  <meta name="author" content="Mohammad Maleki Abyaneh">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8faf9" data-light="#f8faf9" data-dark="#101b24">
+  <meta name="apple-mobile-web-app-title" content="Maleki Abyaneh">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="canonical" href="https://abyaneh.github.io/MohammadMaleki/ja/projects/carla/">
+  <link rel="alternate" hreflang="en" href="https://abyaneh.github.io/MohammadMaleki/projects/carla/" data-local-href="../../../projects/carla/index.html">
+  <link rel="alternate" hreflang="fa" href="https://abyaneh.github.io/MohammadMaleki/fa/projects/carla/" data-local-href="../../../fa/projects/carla/index.html">
+  <link rel="alternate" hreflang="ar" href="https://abyaneh.github.io/MohammadMaleki/ar/projects/carla/" data-local-href="../../../ar/projects/carla/index.html">
+  <link rel="alternate" hreflang="fr" href="https://abyaneh.github.io/MohammadMaleki/fr/projects/carla/" data-local-href="../../../fr/projects/carla/index.html">
+  <link rel="alternate" hreflang="de" href="https://abyaneh.github.io/MohammadMaleki/de/projects/carla/" data-local-href="../../../de/projects/carla/index.html">
+  <link rel="alternate" hreflang="it" href="https://abyaneh.github.io/MohammadMaleki/it/projects/carla/" data-local-href="../../../it/projects/carla/index.html">
+  <link rel="alternate" hreflang="es" href="https://abyaneh.github.io/MohammadMaleki/es/projects/carla/" data-local-href="../../../es/projects/carla/index.html">
+  <link rel="alternate" hreflang="ru" href="https://abyaneh.github.io/MohammadMaleki/ru/projects/carla/" data-local-href="../../../ru/projects/carla/index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://abyaneh.github.io/MohammadMaleki/zh/projects/carla/" data-local-href="../../../zh/projects/carla/index.html">
+  <link rel="alternate" hreflang="ja" href="https://abyaneh.github.io/MohammadMaleki/ja/projects/carla/" data-local-href="index.html">
+  <link rel="alternate" hreflang="x-default" href="https://abyaneh.github.io/MohammadMaleki/projects/carla/">
+  
+  <script>/* Runs before the stylesheet. The page and links are complete without JavaScript. */
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  const prefix = "mohammad-maleki-portfolio:";
+  const darkScheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const increasedContrast = window.matchMedia?.("(prefers-contrast: more)");
+  const readingOptions = {
+    textSize: ["default", "large", "extra-large"],
+    motionMode: ["system", "reduce"],
+    contrastMode: ["system", "more"]
+  };
+  const readingKeys = Object.keys(readingOptions);
+
+  function read(key, temporary = false) {
+    try {
+      return (temporary ? window.sessionStorage : window.localStorage).getItem(prefix + key);
+    } catch {
+      return null;
+    }
+  }
+
+  function write(key, value, temporary = false) {
+    try {
+      (temporary ? window.sessionStorage : window.localStorage).setItem(prefix + key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function applyTheme(value) {
+    const mode = ["light", "dark"].includes(value) ? value : "system";
+    const dark = mode === "dark" || (mode === "system" && darkScheme && darkScheme.matches);
+    root.dataset.themeMode = mode;
+    root.dataset.theme = dark ? "dark" : "light";
+
+    const chrome = document.querySelector('meta[name="theme-color"][data-light][data-dark]');
+    if (chrome) chrome.content = chrome.dataset[root.dataset.theme];
+    document.dispatchEvent(new Event("portfolio-theme-change"));
+  }
+
+  function setTheme(value) {
+    applyTheme(value);
+    write("theme", root.dataset.themeMode);
+  }
+
+  function setReadingValue(key, value) {
+    const choices = readingOptions[key];
+    root.dataset[key] = choices.includes(value) ? value : choices[0];
+  }
+
+  function resolveReading() {
+    root.dataset.motion = root.dataset.motionMode === "reduce" || reducedMotion?.matches ? "reduce" : "standard";
+    root.dataset.contrast = root.dataset.contrastMode === "more" || increasedContrast?.matches ? "more" : "standard";
+    document.dispatchEvent(new Event("portfolio-display-change"));
+  }
+
+  function setReading(key, value) {
+    if (!readingKeys.includes(key)) return;
+    setReadingValue(key, value);
+    write(key, root.dataset[key]);
+    resolveReading();
+  }
+
+  function resetDisplay() {
+    setTheme("system");
+    for (const [key, choices] of Object.entries(readingOptions)) {
+      setReadingValue(key, choices[0]);
+      write(key, choices[0]);
+    }
+    resolveReading();
+  }
+
+  function restoreDisplay() {
+    applyTheme(read("theme"));
+    for (const key of readingKeys) setReadingValue(key, read(key));
+    resolveReading();
+  }
+
+  function shortLanguage(tag) {
+    return String(tag || "").toLowerCase().split("-")[0];
+  }
+
+  // Link targets originate in the page, never in user-provided query or storage values.
+  const locales = new Map();
+  document.querySelectorAll('link[rel="alternate"][hreflang][data-local-href]').forEach(link => {
+    if (link.hreflang !== "x-default") {
+      locales.set(shortLanguage(link.hreflang), link.dataset.localHref);
+    }
+  });
+
+  function setLanguage(tag) {
+    const key = shortLanguage(tag);
+    if (locales.has(key)) write("language", key);
+  }
+
+  window.portfolioPreferences = Object.freeze({setTheme, setLanguage, setReading, resetDisplay});
+  restoreDisplay();
+  window.addEventListener("storage", event => {
+    if (event.key === null) return restoreDisplay();
+    if (!event.key.startsWith(prefix)) return;
+    const key = event.key.slice(prefix.length);
+    if (key === "theme") applyTheme(read("theme"));
+    if (readingKeys.includes(key)) {
+      setReadingValue(key, read(key));
+      resolveReading();
+    }
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreDisplay();
+  });
+
+  function onSchemeChange() {
+    if (root.dataset.themeMode === "system") applyTheme("system");
+  }
+  for (const [query, listener] of [[darkScheme, onSchemeChange], [reducedMotion, resolveReading], [increasedContrast, resolveReading]]) {
+    if (query?.addEventListener) query.addEventListener("change", listener);
+    else query?.addListener?.(listener);
+  }
+
+  // An explicitly opened language is authoritative, including links opened in a fresh tab.
+  const here = new URL(window.location.href);
+  const current = shortLanguage(root.lang);
+  const navigationType = window.performance?.getEntriesByType?.("navigation")?.[0]?.type;
+  if (shortLanguage(here.searchParams.get("lang")) === current && locales.has(current)) {
+    setLanguage(current);
+    here.searchParams.delete("lang");
+    try {
+      window.history.replaceState(window.history.state, "", here.href);
+    } catch {
+      // File previews can forbid history changes. The localized page still works.
+    }
+  } else if (current === "en" && navigationType !== "back_forward" && navigationType !== "reload") {
+    // A new visit may follow the saved language. History and Reload keep the edition on screen.
+    const preferred = read("language");
+    if (preferred && preferred !== current && locales.has(preferred)) {
+      const next = new URL(locales.get(preferred), here);
+      if (next.protocol === here.protocol && next.origin === here.origin && next.pathname !== here.pathname) {
+        next.search = here.search;
+        next.searchParams.delete("lang");
+        next.hash = here.hash;
+        window.location.replace(next.href);
+        return;
+      }
+    }
+  }
+
+  // A mark on the existing page can appear while it loads. Nothing blocks paint, input or focus.
+  if (!read("introduced", true) && write("introduced", "yes", true)) {
+    root.setAttribute("data-first-visit", "");
+  }
+  function ready() { root.setAttribute("data-page-ready", ""); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready, {once: true});
+  } else {
+    ready();
+  }
+})();
+</script>
+  <link rel="stylesheet" href="../../../assets/site.css?v=850e5aa1581a">
+  <link rel="stylesheet" href="../../../assets/motion.css?v=1c3069fa6ae1">
+  <link rel="stylesheet" href="../../../assets/css/research.css?v=29a847b00fee">
+  <link rel="stylesheet" href="../../../assets/css/thesis.css?v=12494c5e9de7">
+  <link rel="stylesheet" href="../../../assets/css/contact.css?v=66f71bdd3528">
+  <link rel="stylesheet" href="../../../assets/css/preferences.css?v=cf05b26e1aa5">
+  <link rel="icon" href="../../../assets/brand/favicon.ico?v=ma1" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../../../assets/brand/favicon-16x16.png?v=ma1" type="image/png" sizes="16x16">
+  <link rel="icon" href="../../../assets/brand/favicon-32x32.png?v=ma1" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/brand/favicon-48x48.png?v=ma1" type="image/png" sizes="48x48">
+  <link rel="icon" href="../../../assets/brand/favicon.svg?v=ma1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="天候を考慮した鉱山用ダンプトラックの危険領域推定 | Mohammad Malekiabyaneh">
+  <meta property="og:description" content="鉱山用ダンプトラックの停止余裕が速度と推定路面摩擦によってどう変わるかを、CARLA で検証した研究。">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://abyaneh.github.io/MohammadMaleki/ja/projects/carla/">
+  <meta property="og:image" content="https://abyaneh.github.io/MohammadMaleki/assets/media/carla-1920.webp">
+  <meta property="og:image:alt" content="運転情報と色分けした警報エリアを表示した、CARLA の鉱山用トラックのシミュレーション画面。">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="天候を考慮した鉱山用ダンプトラックの危険領域推定 | Mohammad Malekiabyaneh">
+  <meta name="twitter:description" content="鉱山用ダンプトラックの停止余裕が速度と推定路面摩擦によってどう変わるかを、CARLA で検証した研究。">
+  <meta name="twitter:image" content="https://abyaneh.github.io/MohammadMaleki/assets/media/carla-1920.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"天候を考慮した鉱山用ダンプトラックの危険領域推定","description":"鉱山用ダンプトラックの停止余裕が速度と推定路面摩擦によってどう変わるかを、CARLA で検証した研究。","creator":{"@type":"Person","@id":"https://abyaneh.github.io/MohammadMaleki/#person","name":"Mohammad Malekiabyaneh"},"url":"https://abyaneh.github.io/MohammadMaleki/ja/projects/carla/","inLanguage":"ja","image":"https://abyaneh.github.io/MohammadMaleki/assets/media/carla-1920.webp","keywords":["CARLA","ResNet-18","OpenCV","Kalman filtering"],"sameAs":"https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA","citation":{"@type":"Thesis","name":"Simulation of a Deep Learning–Based Hazard-Zone Detection and Warning System for Open-Pit Mining Trucks under Varying Weather and Speed Conditions","inLanguage":"en","author":{"@id":"https://abyaneh.github.io/MohammadMaleki/#person"},"dateCreated":"2025","encoding":{"@type":"MediaObject","encodingFormat":"application/pdf","contentUrl":"https://abyaneh.github.io/MohammadMaleki/assets/research/thesis.pdf"}}}</script>
+  <script defer src="../../../assets/site.js?v=8970fc6d3244"></script>
+  <script defer src="../../../assets/motion.js?v=3df44ff9cb4b"></script>
+  <script defer src="../../../assets/js/pwa.js?v=a72df71ebc02"></script>
+  <script defer src="../../../assets/js/thesis.js?v=640fb7ee81cf"></script>
+  <script defer src="../../../assets/js/preferences.js?v=49bbfde25daf"></script>
+  <script defer src="../../../assets/js/contact.js?v=1b91f3cc34e7"></script>
+</head>
+<body id="top">
+  <!-- <div class="intro-mark" data-intro-logo hidden aria-hidden="true"><img src="../../../assets/brand/emblem-small.webp" alt="" width="76" height="76"></div> -->
+  <a class="skip-link" href="#main">本文へ移動</a>
+  <header class="masthead"><div class="wrap bar">
+          <a class="wordmark" href="../../index.html" aria-label="Mohammad Malekiabyaneh · ホーム"><span class="logo-plate" data-brand-reveal><img src="../../../assets/brand/emblem-small.webp" alt="" width="36" height="36"></span><span>Mohammad Malekiabyaneh</span></a>
+          <nav class="desktop-nav" aria-label="メインナビゲーション"><a data-nav href="../../index.html#research">研究</a><a data-nav href="../index.html">プロジェクト</a><a data-nav href="../../index.html#about">プロフィール</a><a data-nav href="../../index.html#background">学歴</a><a data-nav href="../../index.html#contact">連絡先</a><a href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" class="nav-cv" title="英語版 PDF" download>履歴書 <svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+          <div class="bar-tools" data-menu-tools>
+            <details class="language-menu" data-language-menu><summary title="言語" aria-label="言語 · 日本語"><svg class="icon icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span lang="en" dir="ltr">JA</span><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><div class="language-options"><a href="../../../projects/carla/index.html?lang=en" data-lang="en" lang="en" dir="auto"><span>English</span></a><a href="../../../fa/projects/carla/index.html?lang=fa" data-lang="fa" lang="fa" dir="auto"><span>فارسی</span></a><a href="../../../ar/projects/carla/index.html?lang=ar" data-lang="ar" lang="ar" dir="auto"><span>العربية</span></a><a href="../../../fr/projects/carla/index.html?lang=fr" data-lang="fr" lang="fr" dir="auto"><span>Français</span></a><a href="../../../de/projects/carla/index.html?lang=de" data-lang="de" lang="de" dir="auto"><span>Deutsch</span></a><a href="../../../it/projects/carla/index.html?lang=it" data-lang="it" lang="it" dir="auto"><span>Italiano</span></a><a href="../../../es/projects/carla/index.html?lang=es" data-lang="es" lang="es" dir="auto"><span>Español</span></a><a href="../../../ru/projects/carla/index.html?lang=ru" data-lang="ru" lang="ru" dir="auto"><span>Русский</span></a><a href="../../../zh/projects/carla/index.html?lang=zh" data-lang="zh" lang="zh-Hans" dir="auto"><span>简体中文</span></a><a href="index.html?lang=ja" data-lang="ja" lang="ja" dir="auto" aria-current="true"><span>日本語</span><svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4L19 7"/></svg></a></div></details>
+            <div class="display-settings" data-display-settings hidden>
+      <button type="button" class="settings-toggle" data-display-toggle aria-controls="display-panel" aria-expanded="false" aria-label="表示設定" title="表示設定"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7h7m5 0h6M3 17h3m5 0h10"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+      <section class="display-panel" id="display-panel" aria-labelledby="display-title" hidden>
+        <div class="settings-heading"><p id="display-title">表示設定</p>
+          <button type="button" data-display-close aria-label="表示設定を閉じる"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="settings-fields"><div class="settings-field"><label for="display-textSize">文字の大きさ</label><span class="settings-choice"><select id="display-textSize" data-reading-setting="textSize"><option value="default">標準</option><option value="large">大</option><option value="extra-large">特大</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-theme">表示設定</label><span class="settings-choice"><select id="display-theme" data-theme-select><option value="system">端末の設定に従う</option><option value="light">ライト</option><option value="dark">ダーク</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-motionMode">アニメーション</label><span class="settings-choice"><select id="display-motionMode" data-reading-setting="motionMode"><option value="system">端末の設定に従う</option><option value="reduce">動きを減らす</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-contrastMode">コントラスト</label><span class="settings-choice"><select id="display-contrastMode" data-reading-setting="contrastMode"><option value="system">端末の設定に従う</option><option value="more">高くする</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div></div>
+        <div class="settings-footer"><button type="button" data-display-reset>初期設定に戻す</button>
+          <span class="sr" role="status" data-display-status data-restored="表示設定を初期設定に戻しました。"></span></div>
+      </section></div>
+            <button type="button" class="mobile-toggle" data-menu-toggle data-label-open="ナビゲーションメニューを開く" data-label-close="メニューを閉じる" aria-label="ナビゲーションメニューを開く" aria-controls="mobile-menu" aria-expanded="false" hidden><span class="sr">ナビゲーションメニューを開く</span><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+          </div>
+        </div>
+        <div data-menu-scrim hidden></div>
+        <nav id="mobile-menu" class="mobile-nav" data-mobile-menu aria-label="メインナビゲーション"><button type="button" class="mobile-close" data-menu-close hidden aria-label="メニューを閉じる"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a data-nav href="../../index.html#research">研究</a><a data-nav href="../index.html">プロジェクト</a><a data-nav href="../../index.html#about">プロフィール</a><a data-nav href="../../index.html#background">学歴</a><a data-nav href="../../index.html#contact">連絡先</a><a class="mobile-cv" href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download>履歴書をダウンロード<svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+        </header>
+  <main id="main" tabindex="-1"><article class="wrap case-page"><div class="case-heading"><a class="crumb" href="../index.html"><svg class="icon icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg>一覧に戻る</a><p class="eyebrow discipline"><svg class="project-cue" data-project-cue="haul" width="48" height="24" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 7h15l-3.3 5.8H6.4L2.5 7Zm4 6v3h13.8v-5.6l-3.7-3.1-2 5.2"/><circle cx="7" cy="17" r="2.3"/><circle cx="17.1" cy="17" r="2.3"/><path class="cue-guide" d="M24 13.8 34 10l11 3.8-11 3.8-10-3.8Zm5.3-2 10.4 4"/><path class="cue-trace" pathLength="1" d="M24 13.8 34 10l11 3.8-11 3.8-10-3.8Zm5.3-2 10.4 4"/></svg>卒業研究<i></i>コンピュータビジョン</p><h1>天候を考慮した鉱山用ダンプトラックの危険領域推定</h1><p class="case-deck">鉱山用ダンプトラックの停止余裕が速度と推定路面摩擦によってどう変わるかを、CARLA で検証した研究。</p></div><div class="case-layout"><figure class="case-photo"><a class="full-figure" href="../../../assets/media/carla-1920.webp" aria-label="プロジェクトの画像・動画 · 天候を考慮した鉱山用ダンプトラックの危険領域推定"><picture><source type="image/avif" srcset="../../../assets/media/carla-480.avif 480w, ../../../assets/media/carla-800.avif 800w, ../../../assets/media/carla-1280.avif 1280w, ../../../assets/media/carla-1920.avif 1920w" sizes="(max-width: 760px) 94vw, (max-width:1220px) 65vw, 770px"><img class="" src="../../../assets/media/carla-800.webp" srcset="../../../assets/media/carla-480.webp 480w, ../../../assets/media/carla-800.webp 800w, ../../../assets/media/carla-1280.webp 1280w, ../../../assets/media/carla-1920.webp 1920w" sizes="(max-width: 760px) 94vw, (max-width:1220px) 65vw, 770px" width="800" height="450" loading="eager" decoding="async" fetchpriority="high" alt="運転情報と色分けした警報エリアを表示した、CARLA の鉱山用トラックのシミュレーション画面。"></picture><span><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10V5h5m9 9v5h-5M5 5l5 5m9 9-5-5"/></svg></span></a><figcaption>CARLA 実験の映像フレーム。色付きの領域と計器の数値は警告システムが出力したものです。</figcaption></figure><aside class="case-meta"><dl class="metrics"><div><dt>テストデータにおける天候分類の正解率</dt><dd><bdi>98.31%</bdi></dd></div><div><dt>シミュレーション天候画像</dt><dd><bdi>9 045</bdi></dd></div></dl><div class="meta-tools"><h2>使用ツール</h2><div class="tags" dir="ltr"><bdi>CARLA</bdi><bdi>ResNet-18</bdi><bdi>OpenCV</bdi><bdi>Kalman filtering</bdi></div></div><div class="case-links"><a class="button primary" href="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA"><svg class="icon icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg> ソースコードを見る <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a class="button secondary" href="#thesis-report"><svg class="icon thesis-icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2m0-14c2-2 5-2 9-2v14c-4 0-7 0-9 2zm0 0v14"/></svg>学士論文</a></div></aside></div><div class="case-reading"><aside><div class="study-desktop"><h2>この事例の内容</h2><ol><li><a href="#stage-1">課題</a></li><li><a href="#stage-2">手法</a></li><li><a href="#stage-3">実装</a></li><li><a href="#stage-4">評価</a></li><li><a href="#stage-5">結果</a></li><li><a href="#stage-6">担当したこと</a></li><li><a href="#stage-7">限界</a></li><li><a href="#stage-8">次に検討する実験</a></li><li><a href="#thesis-report">学士論文</a></li></ol></div><details class="study-mobile"><summary>この事例の内容<svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><ol><li><a href="#stage-1">課題</a></li><li><a href="#stage-2">手法</a></li><li><a href="#stage-3">実装</a></li><li><a href="#stage-4">評価</a></li><li><a href="#stage-5">結果</a></li><li><a href="#stage-6">担当したこと</a></li><li><a href="#stage-7">限界</a></li><li><a href="#stage-8">次に検討する実験</a></li></ol></details></aside><div class="paper"><p class="case-abstract">仮想鉱山 Mine_01 で運転者向けの警報システムを試作した。表示には、前車との間隔が縮む速さと、自車が停止するのに必要な距離という二つの推定値を使う。</p><section id="stage-1"><h2>課題</h2><p>乾いた路面でも氷上でも、前車との距離が同じことはある。しかし氷上では後続車が停止するまでに、より長い距離を要する。その違いを運転者にどう伝えるかを検討した。</p></section><section id="stage-2"><h2>手法</h2><p>セマンティックセグメンテーションで前方の車両を抽出する。カメラの高さは 4.9 m、俯角は 6°。路面への投影から画像の行座標を距離に対応させるが、地平線付近では敏感になる。校正した深度と検出枠の高さも併用した。公開コードのオフライン IPM モデルは枠の下端位置と高さから距離の逆数を推定する。カルマンフィルタの状態は距離、距離の変化率、加速度の三つで、短い遅れを伴う RTS 平滑化を行う。</p><figure class="research-flow"><figcaption>カメラ入力から運転者への警報まで</figcaption><div class="flow-steps"><div class="flow-input"><dl class="flow-node"><dt>シミュレーション上のカメラ</dt><dd>同一の取付位置から得た RGB 画像、セマンティックラベル、深度</dd></dl></div><div class="flow-parallel"><dl class="flow-node"><dt>距離と運動</dt><dd>地面の幾何、校正済み深度、時系列フィルタから車間距離と接近速度を求める。</dd></dl><dl class="flow-node"><dt>天候と路面摩擦</dt><dd>選択中の天候クラスが仮定する摩擦係数を決める。AUTO はモデルの推論を使用でき、SIM は指定したクラスを使う。</dd></dl></div><div class="flow-merge"><dl class="flow-node"><dt>警報の表示と記録</dt><dd>速度と摩擦係数によって色分けした領域の大きさを決める。時間余裕と停止距離も表示し、CSV に記録する。</dd></dl></div></div></figure></section><section id="stage-3"><h2>実装</h2><p>評価プログラムはオプティカルフローとシミュレータ上の変位から自車速度を推定する。AUTO ではモデルの予測で天候を選べ、代替のヒューリスティックもある。既定の SIM モードではあらかじめ選んだ天候を使う。制動関数は雪氷面の 0.12 から晴天の乾燥路面の 0.80 までの摩擦係数を用い、速度に応じて黄・赤の領域を調整する。</p><div class="risk-equations"><h3>警報を決める二つの量</h3><div class="equation-line"><span dir="ltr">TTC* = min(TTC, THW)</span></div><p>車間距離 d をメートルとすると、TTC は d を接近速度で、THW は d を自車速度で割った値となる。両速度の単位は m/s。プログラムは小さい分母を処理し、TTC を12秒で打ち切り、表示する TTC* にも上限を設ける。THW しか得られない場合は、その値を単独で表示できる。</p><div class="equation-line"><span dir="ltr">s<sub>stop</sub> = s₀ + v² / (2μg)</span></div><p>この式は論文に記載されたもので、基準余裕 s₀ の単位は m。公開コードでの第1項は、反応時間1秒で進む距離である。v は車速（m/s）、μ は仮定した摩擦係数、g は重力加速度（m/s²）を表す。</p></div></section><section id="stage-4"><h2>評価</h2><p>CARLA 0.10.0 の Mine_01 で、評価プログラムのカメラは 1920 × 1080 画素、毎秒12フレームに設定されている。独立したデータ収集スクリプトの設定は毎秒8フレームである。深度情報とセマンティックマスクを使って OpenCV で4種類の天候を合成した。全9,045枚のうち6,330枚を学習、1,355枚を検証、1,360枚をテストに使用した。距離と運動の推定はそれぞれシミュレータの基準値と比較した。</p></section><section id="stage-5"><h2>結果</h2><p>ResNet-18 はテスト画像1,360枚中1,337枚の天候を正しく分類した（正解率98.31%）。距離誤差は測距帯によって異なった。複合時間指標 TTC* の平均絶対誤差は、有効な106サンプル全体で1.05秒、中距離の28サンプルでは3.98秒だった。モデルによる停止距離の平均絶対誤差は1,114サンプルで0.86 m だった。</p><div class="range-results"><table><caption>距離帯ごとに平均絶対測距誤差が最小だった手法（論文41–43ページ）</caption><thead><tr><th scope="col">基準距離</th><th scope="col">推定法</th><th scope="col">平均絶対誤差</th></tr></thead><tbody><tr><th scope="row"><bdi>≤ 20 m</bdi></th><td>画像行と高さに基づく IPM</td><td><bdi>0.81 m</bdi></td></tr><tr><th scope="row"><bdi>20 m &lt; d ≤ 45 m</bdi></th><td>校正済み深度</td><td><bdi>5.09 m</bdi></td></tr><tr><th scope="row"><bdi>&gt; 45 m</bdi></th><td>IPM2D_off</td><td><bdi>1.64 m</bdi></td></tr></tbody></table></div></section><section id="stage-6"><h2>担当したこと</h2><p>天候画像の生成、分類器の学習、測距手法の校正と統合、警報表示と CSV・動画記録の連携を担当した。仮想環境と基準状態には CARLA を使い、天候分類器は ImageNet で事前学習済みの ResNet-18 から学習した。</p></section><section id="stage-7"><h2>限界</h2><p>最終ログには基準時間が危険しきい値の3秒を下回る事例がなかった。そのため警報の再現率は算出できない。12秒で打ち切るため、時間誤差の一部も表れない。摩擦係数は天候別の仮定値であり、遠距離の写像は経路ごとの校正に依存する。結果はすべてシミュレーションによる。評価プログラムはシミュレータの基準距離を使って校正を更新する。TTC の計算には、対応付けられた仮想車両の視線方向の相対速度も利用できる。</p></section><section id="stage-8"><h2>次に検討する実験</h2><p>しきい値をまたぐ接近・制動試験を制御された条件で行えば、警報時刻、見逃し、誤警報を独立した基準と比較できる。別の経路と実測した路面摩擦でも試験し、結果がどこまで通用するかを確かめたい。</p></section></div></div><section id="thesis-report" class="thesis-report" aria-labelledby="thesis-title">
+      <div class="thesis-display">
+        <div class="thesis-desk">
+          <a class="thesis-cover" data-reader-open href="../../../assets/research/cover-720.webp" aria-label="論文をプレビュー">
+            <img src="../../../assets/research/cover-320.webp" srcset="../../../assets/research/cover-320.webp 320w, ../../../assets/research/cover-720.webp 720w" sizes="(max-width: 600px) 148px, 225px"
+                 width="720" height="932" alt="K. N. Toosi 工科大学の校章、鉱山用ダンプトラックの研究題目、著者 Mohammad Maleki Abyaneh の氏名が記載された学士論文の表紙。" loading="lazy" decoding="async">
+          </a>
+        </div>
+        <div class="thesis-note">
+          <p class="thesis-date"><svg class="icon thesis-icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2m0-14c2-2 5-2 9-2v14c-4 0-7 0-9 2zm0 0v14"/></svg>2025年夏</p>
+          <h2 id="thesis-title">学士論文</h2>
+          <p class="thesis-original" lang="en" dir="ltr"><cite>Simulation of a Deep Learning–Based Hazard-Zone Detection and Warning System for Open-Pit Mining Trucks under Varying Weather and Speed Conditions</cite></p>
+          <p class="thesis-summary">カメラによる計測から模擬ダンプトラックの警告表示までを追った論文です。天候分類器の学習、距離の推定、CARLA の基準値を使った推定結果の評価を詳しく説明しています。</p>
+          <div class="thesis-metadata">
+            <span>59ページ · 英語 · PDF · 1.94 MB</span>
+            <a class="thesis-source" href="https://github.com/Abyaneh/Simulation-of-Weather-Aware-Hazard-Zones-for-Mine-Dump-Trucks-Using-CARLA/blob/main/Report/Report.pdf"><svg class="icon icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg> GitHub 上の原本 <svg class="icon thesis-icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></svg></a>
+          </div>
+          <div class="thesis-actions">
+            <a class="button primary" data-reader-open href="../../../assets/research/thesis.pdf"><svg class="icon thesis-icon-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-2-2-5-2-9-2v14c4 0 7 0 9 2m0-14c2-2 5-2 9-2v14c-4 0-7 0-9 2zm0 0v14"/></svg>論文をプレビュー</a>
+            <a class="button secondary" href="../../../assets/research/thesis.pdf" download="Mohammad-Maleki-Abyaneh-Thesis.pdf"><svg class="icon thesis-icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 16v4h16v-4"/></svg>PDFをダウンロード</a>
+            <a class="thesis-text-link" href="../../../assets/research/thesis.pdf" target="_blank" rel="noopener">PDF全文を開く <svg class="icon thesis-icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></svg><span class="sr"> (新しいタブで開きます)</span></a>
+          </div>
+        </div>
+      </div>
+      <dialog class="thesis-reader" id="thesis-reader" aria-labelledby="reader-heading">
+        <header class="thesis-reader-head"><div><h3 id="reader-heading">論文からの抜粋</h3>
+          <p>59ページ · 英語 · PDF · 1.94 MB</p></div>
+          <button type="button" class="thesis-icon-button" data-reader-close aria-label="プレビューを閉じる" autofocus><svg class="icon thesis-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </header>
+        <div class="thesis-reader-grid">
+          <div class="thesis-select"><label for="excerpt-select" class="sr">抜粋を選択</label>
+            <select id="excerpt-select" data-excerpt-select><option value="0">表紙 · 1ページ</option><option value="1">砂ぼこりの模擬 · 25ページ · 図4</option><option value="2">学習曲線 · 29ページ · 図5</option><option value="3">天候の分類 · 29ページ · 図6</option><option value="4">走行シミュレーションの計測値 · 46ページ · 図8</option></select></div>
+          <ol class="thesis-rail" aria-label="抜粋を選択"><li><button type="button" data-excerpt="0" aria-pressed="true" data-page="1" data-reference="1ページ" data-name="表紙" data-description="機械工学部の論文表紙には、著者の Mohammad Maleki Abyaneh と指導教員の Ali Nahvi 博士の氏名が記されています。" data-count="1 / 5" data-thumb="../../../assets/research/cover-320.webp" data-image="../../../assets/research/cover-720.webp" data-w="720" data-h="932"><span class="thesis-mini" aria-hidden="true"></span><span class="thesis-rail-label"><span>表紙</span><small>1ページ</small></span></button></li><li><button type="button" data-excerpt="1" aria-pressed="false" data-page="25" data-reference="25ページ · 図4" data-name="砂ぼこりの模擬" data-description="CARLA の鉱山道路の画像は、乾燥して砂ぼこりの多い条件（DustyDry）の一例です。画像の左上に分類器の予測結果が表示されています。" data-count="2 / 5" data-thumb="../../../assets/research/weather-thumb.webp" data-image="../../../assets/research/weather.webp" data-w="1337" data-h="752"><span class="thesis-mini" aria-hidden="true"></span><span class="thesis-rail-label"><span>砂ぼこりの模擬</span><small>25ページ · 図4</small></span></button></li><li><button type="button" data-excerpt="2" aria-pressed="false" data-page="29" data-reference="29ページ · 図5" data-name="学習曲線" data-description="訓練データと検証データに対する損失、および検証データでの正解率が学習の進行に伴ってどう変化したかを示しています。" data-count="3 / 5" data-thumb="../../../assets/research/training-thumb.webp" data-image="../../../assets/research/training.webp" data-w="1189" data-h="495"><span class="thesis-mini" aria-hidden="true"></span><span class="thesis-rail-label"><span>学習曲線</span><small>29ページ · 図5</small></span></button></li><li><button type="button" data-excerpt="3" aria-pressed="false" data-page="29" data-reference="29ページ · 図6" data-name="天候の分類" data-description="混同行列とクラス別正解率の図から、模擬した4種類の天候について、それぞれどの程度正しく分類できたかを確認できます。" data-count="4 / 5" data-thumb="../../../assets/research/confusion-thumb.webp" data-image="../../../assets/research/confusion.webp" data-w="1420" data-h="593"><span class="thesis-mini" aria-hidden="true"></span><span class="thesis-rail-label"><span>天候の分類</span><small>29ページ · 図6</small></span></button></li><li><button type="button" data-excerpt="4" aria-pressed="false" data-page="46" data-reference="46ページ · 図8" data-name="走行シミュレーションの計測値" data-description="1回のシミュレーション走行について、距離、速度、角度の時系列を比較しています。別のパネルには車両のヨー角と逆透視変換によるオフセットが示されています。" data-count="5 / 5" data-thumb="../../../assets/research/telemetry-thumb.webp" data-image="../../../assets/research/telemetry.webp" data-w="840" data-h="1632"><span class="thesis-mini" aria-hidden="true"></span><span class="thesis-rail-label"><span>走行シミュレーションの計測値</span><small>46ページ · 図8</small></span></button></li></ol>
+          <figure class="thesis-sheet">
+            <a class="thesis-figure-link" href="../../../assets/research/cover-720.webp" target="_blank" rel="noopener" data-open-image>
+              <span class="thesis-sheet-image" data-excerpt-stage></span>
+              <span class="thesis-enlarge"><svg class="icon thesis-icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>原寸の画像を開く<span class="sr"> (新しいタブで開きます)</span></span>
+            </a>
+            <figcaption aria-live="polite" aria-atomic="true"><p class="thesis-reference" data-excerpt-reference></p>
+              <strong data-excerpt-title></strong><p class="thesis-caption" data-excerpt-caption></p>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="thesis-reader-foot">
+          <div class="thesis-pager">
+            <button type="button" class="thesis-icon-button" data-reader-prev aria-label="前の抜粋"><svg class="icon thesis-icon-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14.5 5-7 7 7 7"/></svg></button>
+            <span data-reader-count></span>
+            <button type="button" class="thesis-icon-button" data-reader-next aria-label="次の抜粋"><svg class="icon thesis-icon-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9.5 5 7 7-7 7"/></svg></button>
+          </div>
+          <div class="thesis-reader-links">
+            <a class="thesis-text-link" href="../../../assets/research/thesis.pdf" target="_blank" rel="noopener" data-open-page><svg class="icon thesis-icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 4h7v7M20 4 10 14M9 5H4v15h15v-5"/></svg>PDFの該当ページを開く<span class="sr"> (新しいタブで開きます)</span></a>
+          </div>
+        </div>
+      </dialog>
+    </section><div class="case-end"><a class="subtle-link" href="../index.html"><svg class="icon icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>すべてのプロジェクト <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article></main>
+  <footer class="footer" id="contact"><div class="wrap">
+        <div class="contact-main"><div><h2>お問い合わせ</h2><p>ロボティクス、車両の環境認識、制御の分野で、大学院での研究や共同研究についてのご連絡をお待ちしています。</p></div>
+        <div class="contact-address"><div class="email-line"><a class="email-address" href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> メールを送る</a>
+        <button hidden class="copy-btn" data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copied="メールアドレスをコピーしました" data-copy-failed="メールアドレスを選択してコピーしてください" aria-label="メールアドレスをコピー" title="メールアドレスをコピー"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div><span class="copy-status" data-copy-status role="status"></span>
+        <div class="social-foot"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg>LinkedIn<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>履歴書をダウンロード</a></div></div></div>
+        <div class="footbar"><a class="footer-brand" href="../../index.html"><img src="../../../assets/brand/emblem-small.webp" alt="" width="31" height="31" loading="lazy"><span>Mohammad Malekiabyaneh</span></a>
+        <button type="button" class="install-portfolio" data-install-portfolio hidden><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> ポートフォリオをインストール</button>
+        <a class="top-link" href="#top">ページの先頭へ <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div></div></footer><div class="contact-widget" data-contact-widget hidden>
+      <button class="contact-launcher" type="button" data-contact-toggle aria-controls="contact-card" aria-expanded="false" aria-label="Mohammad への連絡" title="Mohammad への連絡"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>連絡先</span></button>
+      <section class="contact-card" id="contact-card" data-contact-panel aria-labelledby="contact-card-title" hidden>
+        <div class="contact-card-head"><h2 id="contact-card-title">Mohammad への連絡</h2>
+          <button type="button" data-contact-close aria-label="連絡先パネルを閉じる" title="連絡先パネルを閉じる"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="contact-card-mail"><a href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-contact-mail><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>Mohammad にメールを送る</span></a>
+          <button type="button" hidden data-contact-copy data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copy-status-id="contact-card-status" data-copied="メールアドレスをコピーしました" data-copy-failed="メールアドレスを選択してコピーしてください" aria-label="メールアドレスをコピー" title="メールアドレスをコピー"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>
+        <span class="contact-card-status" role="status" data-contact-status id="contact-card-status"></span>
+        <div class="contact-card-profiles"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg><bdi lang="en">LinkedIn</bdi><svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></div>
+      </section></div>
+</body>
+</html>

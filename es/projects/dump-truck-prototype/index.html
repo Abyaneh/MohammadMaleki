@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Prototipo de detección de zonas de peligro en vídeo | Mohammad Malekiabyaneh</title>
+  <meta name="description" content="Este primer prototipo en OpenCV superpone zonas de aviso al vídeo y marca las personas o los vehículos que se encuentran cerca del camión.">
+  <meta name="author" content="Mohammad Maleki Abyaneh">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8faf9" data-light="#f8faf9" data-dark="#101b24">
+  <meta name="apple-mobile-web-app-title" content="Maleki Abyaneh">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  
+  <link rel="canonical" href="https://abyaneh.github.io/MohammadMaleki/es/projects/dump-truck-prototype/">
+  <link rel="alternate" hreflang="en" href="https://abyaneh.github.io/MohammadMaleki/projects/dump-truck-prototype/" data-local-href="../../../projects/dump-truck-prototype/index.html">
+  <link rel="alternate" hreflang="fa" href="https://abyaneh.github.io/MohammadMaleki/fa/projects/dump-truck-prototype/" data-local-href="../../../fa/projects/dump-truck-prototype/index.html">
+  <link rel="alternate" hreflang="ar" href="https://abyaneh.github.io/MohammadMaleki/ar/projects/dump-truck-prototype/" data-local-href="../../../ar/projects/dump-truck-prototype/index.html">
+  <link rel="alternate" hreflang="fr" href="https://abyaneh.github.io/MohammadMaleki/fr/projects/dump-truck-prototype/" data-local-href="../../../fr/projects/dump-truck-prototype/index.html">
+  <link rel="alternate" hreflang="de" href="https://abyaneh.github.io/MohammadMaleki/de/projects/dump-truck-prototype/" data-local-href="../../../de/projects/dump-truck-prototype/index.html">
+  <link rel="alternate" hreflang="it" href="https://abyaneh.github.io/MohammadMaleki/it/projects/dump-truck-prototype/" data-local-href="../../../it/projects/dump-truck-prototype/index.html">
+  <link rel="alternate" hreflang="es" href="https://abyaneh.github.io/MohammadMaleki/es/projects/dump-truck-prototype/" data-local-href="index.html">
+  <link rel="alternate" hreflang="ru" href="https://abyaneh.github.io/MohammadMaleki/ru/projects/dump-truck-prototype/" data-local-href="../../../ru/projects/dump-truck-prototype/index.html">
+  <link rel="alternate" hreflang="zh-Hans" href="https://abyaneh.github.io/MohammadMaleki/zh/projects/dump-truck-prototype/" data-local-href="../../../zh/projects/dump-truck-prototype/index.html">
+  <link rel="alternate" hreflang="ja" href="https://abyaneh.github.io/MohammadMaleki/ja/projects/dump-truck-prototype/" data-local-href="../../../ja/projects/dump-truck-prototype/index.html">
+  <link rel="alternate" hreflang="x-default" href="https://abyaneh.github.io/MohammadMaleki/projects/dump-truck-prototype/">
+  
+  <script>/* Runs before the stylesheet. The page and links are complete without JavaScript. */
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  const prefix = "mohammad-maleki-portfolio:";
+  const darkScheme = window.matchMedia?.("(prefers-color-scheme: dark)");
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const increasedContrast = window.matchMedia?.("(prefers-contrast: more)");
+  const readingOptions = {
+    textSize: ["default", "large", "extra-large"],
+    motionMode: ["system", "reduce"],
+    contrastMode: ["system", "more"]
+  };
+  const readingKeys = Object.keys(readingOptions);
+
+  function read(key, temporary = false) {
+    try {
+      return (temporary ? window.sessionStorage : window.localStorage).getItem(prefix + key);
+    } catch {
+      return null;
+    }
+  }
+
+  function write(key, value, temporary = false) {
+    try {
+      (temporary ? window.sessionStorage : window.localStorage).setItem(prefix + key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function applyTheme(value) {
+    const mode = ["light", "dark"].includes(value) ? value : "system";
+    const dark = mode === "dark" || (mode === "system" && darkScheme && darkScheme.matches);
+    root.dataset.themeMode = mode;
+    root.dataset.theme = dark ? "dark" : "light";
+
+    const chrome = document.querySelector('meta[name="theme-color"][data-light][data-dark]');
+    if (chrome) chrome.content = chrome.dataset[root.dataset.theme];
+    document.dispatchEvent(new Event("portfolio-theme-change"));
+  }
+
+  function setTheme(value) {
+    applyTheme(value);
+    write("theme", root.dataset.themeMode);
+  }
+
+  function setReadingValue(key, value) {
+    const choices = readingOptions[key];
+    root.dataset[key] = choices.includes(value) ? value : choices[0];
+  }
+
+  function resolveReading() {
+    root.dataset.motion = root.dataset.motionMode === "reduce" || reducedMotion?.matches ? "reduce" : "standard";
+    root.dataset.contrast = root.dataset.contrastMode === "more" || increasedContrast?.matches ? "more" : "standard";
+    document.dispatchEvent(new Event("portfolio-display-change"));
+  }
+
+  function setReading(key, value) {
+    if (!readingKeys.includes(key)) return;
+    setReadingValue(key, value);
+    write(key, root.dataset[key]);
+    resolveReading();
+  }
+
+  function resetDisplay() {
+    setTheme("system");
+    for (const [key, choices] of Object.entries(readingOptions)) {
+      setReadingValue(key, choices[0]);
+      write(key, choices[0]);
+    }
+    resolveReading();
+  }
+
+  function restoreDisplay() {
+    applyTheme(read("theme"));
+    for (const key of readingKeys) setReadingValue(key, read(key));
+    resolveReading();
+  }
+
+  function shortLanguage(tag) {
+    return String(tag || "").toLowerCase().split("-")[0];
+  }
+
+  // Link targets originate in the page, never in user-provided query or storage values.
+  const locales = new Map();
+  document.querySelectorAll('link[rel="alternate"][hreflang][data-local-href]').forEach(link => {
+    if (link.hreflang !== "x-default") {
+      locales.set(shortLanguage(link.hreflang), link.dataset.localHref);
+    }
+  });
+
+  function setLanguage(tag) {
+    const key = shortLanguage(tag);
+    if (locales.has(key)) write("language", key);
+  }
+
+  window.portfolioPreferences = Object.freeze({setTheme, setLanguage, setReading, resetDisplay});
+  restoreDisplay();
+  window.addEventListener("storage", event => {
+    if (event.key === null) return restoreDisplay();
+    if (!event.key.startsWith(prefix)) return;
+    const key = event.key.slice(prefix.length);
+    if (key === "theme") applyTheme(read("theme"));
+    if (readingKeys.includes(key)) {
+      setReadingValue(key, read(key));
+      resolveReading();
+    }
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreDisplay();
+  });
+
+  function onSchemeChange() {
+    if (root.dataset.themeMode === "system") applyTheme("system");
+  }
+  for (const [query, listener] of [[darkScheme, onSchemeChange], [reducedMotion, resolveReading], [increasedContrast, resolveReading]]) {
+    if (query?.addEventListener) query.addEventListener("change", listener);
+    else query?.addListener?.(listener);
+  }
+
+  // An explicitly opened language is authoritative, including links opened in a fresh tab.
+  const here = new URL(window.location.href);
+  const current = shortLanguage(root.lang);
+  const navigationType = window.performance?.getEntriesByType?.("navigation")?.[0]?.type;
+  if (shortLanguage(here.searchParams.get("lang")) === current && locales.has(current)) {
+    setLanguage(current);
+    here.searchParams.delete("lang");
+    try {
+      window.history.replaceState(window.history.state, "", here.href);
+    } catch {
+      // File previews can forbid history changes. The localized page still works.
+    }
+  } else if (current === "en" && navigationType !== "back_forward" && navigationType !== "reload") {
+    // A new visit may follow the saved language. History and Reload keep the edition on screen.
+    const preferred = read("language");
+    if (preferred && preferred !== current && locales.has(preferred)) {
+      const next = new URL(locales.get(preferred), here);
+      if (next.protocol === here.protocol && next.origin === here.origin && next.pathname !== here.pathname) {
+        next.search = here.search;
+        next.searchParams.delete("lang");
+        next.hash = here.hash;
+        window.location.replace(next.href);
+        return;
+      }
+    }
+  }
+
+  // A mark on the existing page can appear while it loads. Nothing blocks paint, input or focus.
+  if (!read("introduced", true) && write("introduced", "yes", true)) {
+    root.setAttribute("data-first-visit", "");
+  }
+  function ready() { root.setAttribute("data-page-ready", ""); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ready, {once: true});
+  } else {
+    ready();
+  }
+})();
+</script>
+  <link rel="stylesheet" href="../../../assets/site.css?v=850e5aa1581a">
+  <link rel="stylesheet" href="../../../assets/motion.css?v=1c3069fa6ae1">
+  <link rel="stylesheet" href="../../../assets/css/project-notes.css?v=6ebd2863cbac">
+  <link rel="stylesheet" href="../../../assets/css/contact.css?v=66f71bdd3528">
+  <link rel="stylesheet" href="../../../assets/css/preferences.css?v=cf05b26e1aa5">
+  <link rel="icon" href="../../../assets/brand/favicon.ico?v=ma1" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../../../assets/brand/favicon-16x16.png?v=ma1" type="image/png" sizes="16x16">
+  <link rel="icon" href="../../../assets/brand/favicon-32x32.png?v=ma1" type="image/png" sizes="32x32">
+  <link rel="icon" href="../../../assets/brand/favicon-48x48.png?v=ma1" type="image/png" sizes="48x48">
+  <link rel="icon" href="../../../assets/brand/favicon.svg?v=ma1" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../../assets/brand/apple-touch-icon.png">
+  <link rel="manifest" href="../../../site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Prototipo de detección de zonas de peligro en vídeo | Mohammad Malekiabyaneh">
+  <meta property="og:description" content="Este primer prototipo en OpenCV superpone zonas de aviso al vídeo y marca las personas o los vehículos que se encuentran cerca del camión.">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://abyaneh.github.io/MohammadMaleki/es/projects/dump-truck-prototype/">
+  <meta property="og:image" content="https://abyaneh.github.io/MohammadMaleki/assets/media/hazard-prototype-606.webp">
+  <meta property="og:image:alt" content="Imagen del prototipo con un peatón señalado en una escena exterior.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prototipo de detección de zonas de peligro en vídeo | Mohammad Malekiabyaneh">
+  <meta name="twitter:description" content="Este primer prototipo en OpenCV superpone zonas de aviso al vídeo y marca las personas o los vehículos que se encuentran cerca del camión.">
+  <meta name="twitter:image" content="https://abyaneh.github.io/MohammadMaleki/assets/media/hazard-prototype-606.webp">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Prototipo de detección de zonas de peligro en vídeo","description":"Este primer prototipo en OpenCV superpone zonas de aviso al vídeo y marca las personas o los vehículos que se encuentran cerca del camión.","creator":{"@type":"Person","@id":"https://abyaneh.github.io/MohammadMaleki/#person","name":"Mohammad Malekiabyaneh"},"url":"https://abyaneh.github.io/MohammadMaleki/es/projects/dump-truck-prototype/","inLanguage":"es","image":"https://abyaneh.github.io/MohammadMaleki/assets/media/hazard-prototype-606.webp","keywords":["YOLO","OpenCV","Python"],"sameAs":"https://github.com/Abyaneh/Real-time_Collision_Avoidance_System_for_Dump_Trucks"}</script>
+  <script defer src="../../../assets/site.js?v=8970fc6d3244"></script>
+  <script defer src="../../../assets/motion.js?v=3df44ff9cb4b"></script>
+  <script defer src="../../../assets/js/pwa.js?v=a72df71ebc02"></script>
+  <script defer src="../../../assets/js/preferences.js?v=49bbfde25daf"></script>
+  <script defer src="../../../assets/js/contact.js?v=1b91f3cc34e7"></script>
+</head>
+<body id="top">
+  <!-- <div class="intro-mark" data-intro-logo hidden aria-hidden="true"><img src="../../../assets/brand/emblem-small.webp" alt="" width="76" height="76"></div> -->
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+  <header class="masthead"><div class="wrap bar">
+          <a class="wordmark" href="../../index.html" aria-label="Mohammad Malekiabyaneh · Página de inicio"><span class="logo-plate" data-brand-reveal><img src="../../../assets/brand/emblem-small.webp" alt="" width="36" height="36"></span><span>Mohammad Malekiabyaneh</span></a>
+          <nav class="desktop-nav" aria-label="Navegación principal"><a data-nav href="../../index.html#research">Investigación</a><a data-nav href="../index.html">Proyectos</a><a data-nav href="../../index.html#about">Perfil</a><a data-nav href="../../index.html#background">Formación</a><a data-nav href="../../index.html#contact">Contacto</a><a href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" class="nav-cv" title="PDF en inglés" download>CV <svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+          <div class="bar-tools" data-menu-tools>
+            <details class="language-menu" data-language-menu><summary title="Idioma" aria-label="Idioma · Español"><svg class="icon icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span lang="en" dir="ltr">ES</span><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></summary><div class="language-options"><a href="../../../projects/dump-truck-prototype/index.html?lang=en" data-lang="en" lang="en" dir="auto"><span>English</span></a><a href="../../../fa/projects/dump-truck-prototype/index.html?lang=fa" data-lang="fa" lang="fa" dir="auto"><span>فارسی</span></a><a href="../../../ar/projects/dump-truck-prototype/index.html?lang=ar" data-lang="ar" lang="ar" dir="auto"><span>العربية</span></a><a href="../../../fr/projects/dump-truck-prototype/index.html?lang=fr" data-lang="fr" lang="fr" dir="auto"><span>Français</span></a><a href="../../../de/projects/dump-truck-prototype/index.html?lang=de" data-lang="de" lang="de" dir="auto"><span>Deutsch</span></a><a href="../../../it/projects/dump-truck-prototype/index.html?lang=it" data-lang="it" lang="it" dir="auto"><span>Italiano</span></a><a href="index.html?lang=es" data-lang="es" lang="es" dir="auto" aria-current="true"><span>Español</span><svg class="icon icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 13 4 4L19 7"/></svg></a><a href="../../../ru/projects/dump-truck-prototype/index.html?lang=ru" data-lang="ru" lang="ru" dir="auto"><span>Русский</span></a><a href="../../../zh/projects/dump-truck-prototype/index.html?lang=zh" data-lang="zh" lang="zh-Hans" dir="auto"><span>简体中文</span></a><a href="../../../ja/projects/dump-truck-prototype/index.html?lang=ja" data-lang="ja" lang="ja" dir="auto"><span>日本語</span></a></div></details>
+            <div class="display-settings" data-display-settings hidden>
+      <button type="button" class="settings-toggle" data-display-toggle aria-controls="display-panel" aria-expanded="false" aria-label="Ajustes de visualización" title="Ajustes de visualización"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 7h7m5 0h6M3 17h3m5 0h10"/><circle cx="12.5" cy="7" r="2.5"/><circle cx="8.5" cy="17" r="2.5"/></svg></button>
+      <section class="display-panel" id="display-panel" aria-labelledby="display-title" hidden>
+        <div class="settings-heading"><p id="display-title">Ajustes de visualización</p>
+          <button type="button" data-display-close aria-label="Cerrar los ajustes de visualización"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="settings-fields"><div class="settings-field"><label for="display-textSize">Tamaño del texto</label><span class="settings-choice"><select id="display-textSize" data-reading-setting="textSize"><option value="default">Predeterminado</option><option value="large">Grande</option><option value="extra-large">Muy grande</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-theme">Apariencia</label><span class="settings-choice"><select id="display-theme" data-theme-select><option value="system">Según el dispositivo</option><option value="light">Claro</option><option value="dark">Oscuro</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-motionMode">Movimiento</label><span class="settings-choice"><select id="display-motionMode" data-reading-setting="motionMode"><option value="system">Según el dispositivo</option><option value="reduce">Reducido</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div><div class="settings-field"><label for="display-contrastMode">Contraste</label><span class="settings-choice"><select id="display-contrastMode" data-reading-setting="contrastMode"><option value="system">Según el dispositivo</option><option value="more">Alto</option></select><svg class="icon icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m7 10 5 5 5-5"/></svg></span></div></div>
+        <div class="settings-footer"><button type="button" data-display-reset>Restablecer valores predeterminados</button>
+          <span class="sr" role="status" data-display-status data-restored="Se han restablecido los ajustes de visualización."></span></div>
+      </section></div>
+            <button type="button" class="mobile-toggle" data-menu-toggle data-label-open="Abrir el menú de navegación" data-label-close="Cerrar el menú" aria-label="Abrir el menú de navegación" aria-controls="mobile-menu" aria-expanded="false" hidden><span class="sr">Abrir el menú de navegación</span><svg class="icon icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+          </div>
+        </div>
+        <div data-menu-scrim hidden></div>
+        <nav id="mobile-menu" class="mobile-nav" data-mobile-menu aria-label="Navegación principal"><button type="button" class="mobile-close" data-menu-close hidden aria-label="Cerrar el menú"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button><a data-nav href="../../index.html#research">Investigación</a><a data-nav href="../index.html">Proyectos</a><a data-nav href="../../index.html#about">Perfil</a><a data-nav href="../../index.html#background">Formación</a><a data-nav href="../../index.html#contact">Contacto</a><a class="mobile-cv" href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download>Descargar CV<svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></a></nav>
+        </header>
+  <main id="main" tabindex="-1"><article class="wrap case-page"><div class="case-heading"><a class="crumb" href="../index.html"><svg class="icon icon-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 12H5m6-6-6 6 6 6"/></svg>Volver a los proyectos</a><p class="eyebrow discipline"><svg class="project-cue" data-project-cue="haul" width="48" height="24" viewBox="0 0 48 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 7h15l-3.3 5.8H6.4L2.5 7Zm4 6v3h13.8v-5.6l-3.7-3.1-2 5.2"/><circle cx="7" cy="17" r="2.3"/><circle cx="17.1" cy="17" r="2.3"/><path class="cue-guide" d="M24 13.8 34 10l11 3.8-11 3.8-10-3.8Zm5.3-2 10.4 4"/><path class="cue-trace" pathLength="1" d="M24 13.8 34 10l11 3.8-11 3.8-10-3.8Zm5.3-2 10.4 4"/></svg>Visión por computador</p><h1>Prototipo de detección de zonas de peligro en vídeo</h1><p class="case-deck">Este primer prototipo en OpenCV superpone zonas de aviso al vídeo y marca las personas o los vehículos que se encuentran cerca del camión.</p></div><div class="case-layout"><figure class="case-photo"><a class="full-figure" href="../../../assets/media/hazard-prototype-606.webp" aria-label="Imágenes y vídeos del proyecto · Prototipo de detección de zonas de peligro en vídeo"><img class="" src="../../../assets/media/hazard-prototype-360.webp" srcset="../../../assets/media/hazard-prototype-360.webp 360w, ../../../assets/media/hazard-prototype-606.webp 606w" sizes="(max-width: 760px) 94vw, (max-width:1220px) 65vw, 770px" width="360" height="286" loading="eager" decoding="async" fetchpriority="high" alt="Imagen del prototipo con un peatón señalado en una escena exterior."><span><svg class="icon icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 10V5h5m9 9v5h-5M5 5l5 5m9 9-5-5"/></svg></span></a><figcaption>Imagen del prototipo con un peatón señalado en una escena exterior.</figcaption></figure><aside class="case-meta"><div class="meta-tools"><h2>Herramientas</h2><div class="tags" dir="ltr"><bdi>YOLO</bdi><bdi>OpenCV</bdi><bdi>Python</bdi></div></div><div class="case-links"><a class="button primary" href="https://github.com/Abyaneh/Real-time_Collision_Avoidance_System_for_Dump_Trucks"><svg class="icon icon-github" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.1c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.63 5.27-5.14 5.55.4.35.76 1.03.76 2.08v3.11c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg> Ver el código fuente <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a class="button secondary" href="https://github.com/Abyaneh/Real-time_Collision_Avoidance_System_for_Dump_Trucks/blob/main/video/output_video.mp4"><svg class="icon icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10-6.5z" fill="currentColor" stroke="none"/></svg> Ver el vídeo <svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></div></aside></div><section class="project-note" aria-labelledby="project-details"><h2 id="project-details">Detalles del proyecto</h2><p>El operador selecciona los vértices de una zona del suelo en un fotograma. El recuadro cambia de color al entrar un objeto en la zona amarilla o roja. El proyecto atribuye el detector YOLO a Mohtashami. Estimar la pendiente y la velocidad a partir del vídeo eran objetivos de desarrollo. La tesis posterior en CARLA evalúa distancias y márgenes temporales con referencias del simulador.</p><dl class="project-observations"><div><dt>Calibración con cuatro puntos</dt><dd>El operador selecciona cuatro esquinas en sentido horario a partir de la inferior izquierda. El programa guarda las coordenadas de los píxeles en selected_points.txt para reutilizar la zona con la misma vista de cámara.</dd></div><div><dt>El aviso en el vídeo</dt><dd>El detector de ejemplo utiliza pesos de YOLOv9t. En la grabación exterior, el recuadro del peatón cambia de color según su posición respecto al límite dibujado. Estimar la distancia real de parada requeriría otras mediciones.</dd></div></dl><a class="project-related" href="../carla/index.html">Leer la tesis posterior en CARLA</a></section><div class="case-end"><a class="subtle-link" href="../index.html"><svg class="icon icon-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Todos los proyectos <svg class="icon icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></article></main>
+  <footer class="footer" id="contact"><div class="wrap">
+        <div class="contact-main"><div><h2>Contacto</h2><p>Me interesa conversar sobre investigación de posgrado y colaboraciones en robótica, percepción para vehículos y control.</p></div>
+        <div class="contact-address"><div class="email-line"><a class="email-address" href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg> Escríbeme</a>
+        <button hidden class="copy-btn" data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copied="Dirección de correo copiada" data-copy-failed="Selecciona y copia la dirección de correo" aria-label="Copiar dirección de correo" title="Copiar dirección de correo"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div><span class="copy-status" data-copy-status role="status"></span>
+        <div class="social-foot"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg>LinkedIn<svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a><a href="../../../CV/CV_Mohammad_Maleki_Abyaneh.pdf" download><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>Descargar CV</a></div></div></div>
+        <div class="footbar"><a class="footer-brand" href="../../index.html"><img src="../../../assets/brand/emblem-small.webp" alt="" width="31" height="31" loading="lazy"><span>Mohammad Malekiabyaneh</span></a>
+        <button type="button" class="install-portfolio" data-install-portfolio hidden><svg class="icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v11m-4-4 4 4 4-4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg> Instalar el portafolio</button>
+        <a class="top-link" href="#top">Volver arriba <svg class="icon icon-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a></div></div></footer><div class="contact-widget" data-contact-widget hidden>
+      <button class="contact-launcher" type="button" data-contact-toggle aria-controls="contact-card" aria-expanded="false" aria-label="Contactar con Mohammad" title="Contactar con Mohammad"><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>Contacto</span></button>
+      <section class="contact-card" id="contact-card" data-contact-panel aria-labelledby="contact-card-title" hidden>
+        <div class="contact-card-head"><h2 id="contact-card-title">Contactar con Mohammad</h2>
+          <button type="button" data-contact-close aria-label="Cerrar el panel de contacto" title="Cerrar el panel de contacto"><svg class="icon icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div>
+        <div class="contact-card-mail"><a href="mailto:&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-contact-mail><svg class="icon icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span>Enviar un correo a Mohammad</span></a>
+          <button type="button" hidden data-contact-copy data-copy-email="&#109;&#111;&#104;&#97;&#109;&#109;&#97;&#100;&#46;&#109;&#97;&#108;&#101;&#107;&#105;&#97;&#98;&#121;&#97;&#110;&#101;&#104;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;" data-copy-status-id="contact-card-status" data-copied="Dirección de correo copiada" data-copy-failed="Selecciona y copia la dirección de correo" aria-label="Copiar dirección de correo" title="Copiar dirección de correo"><svg class="icon icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button></div>
+        <span class="contact-card-status" role="status" data-contact-status id="contact-card-status"></span>
+        <div class="contact-card-profiles"><a href="https://www.linkedin.com/in/mohammad-maleki-abyaneh/"><svg class="icon icon-linkedin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path fill="currentColor" stroke="none" d="M20 2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2ZM8 18H5.5V9.5H8V18ZM6.75 8.15a1.45 1.45 0 1 1 0-2.9 1.45 1.45 0 0 1 0 2.9ZM18.5 18H16v-4.25c0-1.02-.18-1.83-1.36-1.83-1.19 0-1.64.83-1.64 1.77V18h-2.5V9.5h2.4v1.16h.04a2.63 2.63 0 0 1 2.35-1.29c2.52 0 3.21 1.57 3.21 3.61V18Z"/></svg><bdi lang="en">LinkedIn</bdi><svg class="icon icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M6.5 6H18v11.5"/></svg></a></div>
+      </section></div>
+</body>
+</html>

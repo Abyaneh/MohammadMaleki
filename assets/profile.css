@@ -1,0 +1,122 @@
+.profile-timeline > li, .profile-honors > li {
+  grid-template-columns: clamp(4.35rem, 7vw, 6.25rem) minmax(0, 1fr);
+  align-items: start;
+}
+.profile-meta {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: .62rem;
+}
+.profile-meta .time {
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+.profile-mark {
+  display: grid;
+  width: 4rem;
+  height: 3.45rem;
+  place-items: center;
+  padding: .25rem;
+  background: #fff;
+  border: 1px solid #d7e1df;
+  border-radius: .4rem;
+  overflow: hidden;
+}
+.institution-mark {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.profile-record p, .profile-skills p { font-size: .925rem; }
+.profile-record a, .profile-project { overflow-wrap: anywhere; }
+.profile-project, .profile-courses summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-size: .9rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-color: var(--line-strong);
+}
+.profile-project:hover, .profile-courses summary:hover { text-decoration-color: currentColor; }
+.profile-courses { margin-block-start: .35rem; }
+.profile-courses summary {
+  gap: .32rem;
+  list-style: none;
+}
+.profile-courses summary .icon { width: .92rem; height: .92rem; }
+.profile-courses[open] summary .icon { transform: rotate(180deg); }
+.profile-courses ul, .skill-examples, .profile-interests ul { padding: 0; list-style: none; }
+.profile-courses ul > li {
+  display: flex;
+  justify-content: space-between;
+  gap: .6rem;
+  padding: .35rem 0;
+  border: 0;
+  font-size: .88rem;
+  color: var(--sub);
+}
+.profile-courses bdi { font: .85rem var(--mono); white-space: nowrap; line-height: inherit; }
+.profile-skills .skill-examples { margin-block-start: .4rem; }
+.profile-skills .skill-examples a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  margin: 0;
+  line-height: 1.4;
+}
+.profile-interests ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .45rem 1.2rem;
+  padding-block: .15rem 1rem;
+}
+.profile-interests li {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-block-size: 2rem;
+  color: var(--sub);
+  overflow-wrap: break-word;
+}
+.credentials-more > details > summary { min-block-size: 3.25rem; }
+.interest-icon { width: 1.35rem; height: 1.35rem; flex: none; color: var(--accent); }
+.bg-academic + .about { border-block-start: 0; }
+@media(max-width: 26rem) {
+  .profile-timeline > li, .profile-honors > li { grid-template-columns: 4.3rem minmax(0,1fr); gap: .55rem; }
+}
+@media print {
+  .profile-mark { border: 0; }
+  .profile-interests { break-inside: avoid; }
+}
+
+.profile-mark[data-institution="nasir"] { padding: .48rem; }
+.profile-honors > li { grid-template-columns: 3rem minmax(0, 1fr); gap: .6rem; }
+@media (min-width: 72rem) {
+  .profile-honors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .profile-skills .skill-examples a { min-height: 2rem; }
+}
+
+.research .research-strip {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - var(--gap)) / 2);
+  gap: var(--gap);
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  padding: .3rem .3rem .9rem;
+  scrollbar-color: var(--line-strong) var(--surface);
+}
+.research-strip .feature { scroll-snap-align: start; }
+
+.bg-academic .two-col { grid-template-columns: minmax(0, 1fr); }
+.bg-academic .profile-record { max-inline-size: 72ch; }
+
+@media (max-width: 710px) {
+  .research .research-strip { grid-auto-columns: 87%; }
+}
